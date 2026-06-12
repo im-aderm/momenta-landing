@@ -31,6 +31,7 @@ export default function MomentaCanvas({
   const lastTimeRef = useRef<number | null>(null);
   const lastDrawnFrameRef = useRef<number>(-1);
   const frameCountRef = useRef(0);
+  const loadingStartedRef = useRef(false);
 
   // Keep scroll progress updated in ref for immediate access in the tick loop
   useEffect(() => {
@@ -41,54 +42,35 @@ export default function MomentaCanvas({
     scrollProgressRef.current = scrollProgress;
   }, [scrollProgress]);
 
-  // Preload all 300 images with priority for first 60 frames
+  // Preload images once on mount
   useEffect(() => {
+    if (loadingStartedRef.current) return;
+    loadingStartedRef.current = true;
+
     let loadedCount = 0;
     let essentialLoadedCount = 0;
-    const ESSENTIAL_FRAMES = 60; // Enough for hero and first interaction
+    const ESSENTIAL_FRAMES = 60; 
     const images: HTMLImageElement[] = [];
 
     const handleLoadOrError = (isEssential: boolean) => {
       loadedCount++;
       if (isEssential) essentialLoadedCount++;
-
-      // We normalize progress to the "Essential" count for the preloader UI
-      // This ensures the bar reaches 100% when the site is actually ready to show
       const visualPercent = Math.min(100, Math.round((essentialLoadedCount / ESSENTIAL_FRAMES) * 100));
-      
-      if (onProgress) {
-        onProgress(visualPercent);
-      }
-
-      // We signal "Loaded" once essential frames are ready (first 60)
-      if (essentialLoadedCount === ESSENTIAL_FRAMES) {
-        if (onLoaded) {
-          onLoaded();
-        }
-      }
+      if (onProgress) onProgress(visualPercent);
+      if (essentialLoadedCount === ESSENTIAL_FRAMES && onLoaded) onLoaded();
     };
 
     for (let i = 1; i <= TOTAL_FRAMES; i++) {
       const img = new Image();
       const frameNum = String(i).padStart(3, "0");
       const isEssential = i <= ESSENTIAL_FRAMES;
-      
       img.src = `/hero-video-frames/frame-${frameNum}.jpg`;
       img.onload = () => handleLoadOrError(isEssential);
       img.onerror = () => handleLoadOrError(isEssential);
       images.push(img);
     }
-
     imagesRef.current = images;
-
-    // Cleanup images
-    return () => {
-      images.forEach((img) => {
-        img.onload = null;
-        img.onerror = null;
-      });
-    };
-  }, [onProgress, onLoaded]);
+  }, []); // Remove onProgress/onLoaded from deps to stop fluctuation
 
   // Optimized drawing helper
   const drawFrame = (
@@ -191,21 +173,14 @@ export default function MomentaCanvas({
         currentScrollRef.current = scrollProgressRef.current;
       }
 
-      // Handle Idle Drift Logic
-      const isIdle = now - lastScrollTimeRef.current > 2000;
-      if (isIdle) {
-        idleOffsetRef.current += 0.25;
-      } else {
-        idleOffsetRef.current *= 0.85;
-        if (idleOffsetRef.current < 0.05) idleOffsetRef.current = 0;
-      }
+      // NO IDLE DRIFT (Requested: Disable infinite scroll behavior)
 
       const { dpr } = dimensionsRef.current;
       
       ctx.save();
       // Ensure we only scale once if dpr is valid
       if (dpr > 1) ctx.scale(dpr, dpr);
-      drawFrame(ctx, currentScrollRef.current, idleOffsetRef.current);
+      drawFrame(ctx, currentScrollRef.current, 0); // idleOffset is always 0
       ctx.restore();
 
       // Monitor performance and report FPS

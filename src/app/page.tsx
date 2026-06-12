@@ -539,34 +539,48 @@ export default function Home() {
         {/* Sticky Rendering Canvas and HUD Overlays */}
         <div className="sticky top-0 left-0 w-full h-screen overflow-hidden z-0 pointer-events-none">
           
-          {/* Python-Generated Frame Player Layer */}
-          <MomentaCanvas 
-            scrollProgress={scrollProgress} 
-            onFpsChange={(newFps) => setFps(newFps)} 
-            onProgress={(progress) => {
-              setPreloaderProgress(progress);
-              const loadingMessages = [
-                "Setting up event gallery...",
-                "Preparing photo upload tables...",
-                "Optimizing secure memory storage...",
-                "Organizing guest perspective views...",
-                "Launching Momenta page..."
-              ];
-              const msgIndex = Math.min(
-                Math.floor(progress / (100 / loadingMessages.length)),
-                loadingMessages.length - 1
-              );
-              setPreloaderMessage(loadingMessages[msgIndex]);
-            }}
-            onLoaded={() => {
-              setTimeout(() => {
-                setPreloaderFinished(true);
-              }, 300);
-            }}
-          />
+          {/* Python-Generated Frame Player Layer (Hero Only) */}
+          <div 
+            className="absolute inset-0 w-full h-full transition-opacity duration-1000"
+            style={{ opacity: scrollProgress > 0.2 ? 0 : 1 }}
+          >
+            <MomentaCanvas 
+              scrollProgress={scrollProgress * 5} // Scale progress to hero range (0-0.2 becomes 0-1)
+              onFpsChange={(newFps) => setFps(newFps)} 
+              onProgress={(progress) => {
+                setPreloaderProgress(progress);
+                const loadingMessages = [
+                  "Setting up event gallery...",
+                  "Preparing photo upload tables...",
+                  "Optimizing secure memory storage...",
+                  "Organizing guest perspective views...",
+                  "Launching Momenta page..."
+                ];
+                const msgIndex = Math.min(
+                  Math.floor(progress / (100 / loadingMessages.length)),
+                  loadingMessages.length - 1
+                );
+                setPreloaderMessage(loadingMessages[msgIndex]);
+              }}
+              onLoaded={() => {
+                setTimeout(() => {
+                  setPreloaderFinished(true);
+                }, 300);
+              }}
+            />
+          </div>
 
           {/* Deep black vignette overlay — sits directly on top of video frames */}
-          <div className="frame-dark-overlay" />
+          <div className="frame-dark-overlay" style={{ opacity: scrollProgress > 0.2 ? 0 : 1 }} />
+
+          {/* Sleek Gradient Background for Post-Hero Sections */}
+          <div 
+            className="absolute inset-0 bg-[#050505] transition-opacity duration-1000 z-[-1]"
+            style={{ 
+              opacity: scrollProgress > 0.15 ? 1 : 0,
+              background: "radial-gradient(circle at center, #0a0a0f 0%, #050505 100%)"
+            }} 
+          />
 
           {/* Core Ambient Lighting Mesh Gradients */}
           <div className="atmosphere-overlay" />
@@ -687,17 +701,17 @@ export default function Home() {
           </section>
 
           {/* SECTION 2: THE MULTI-ANGLE EXPLOSION (20% – 40% Scroll) */}
-          <section className="absolute inset-0 w-full h-full flex items-center justify-center px-6 md:px-12">
-            <div className="max-w-6xl w-full flex flex-col md:flex-row gap-6 md:gap-8 items-stretch justify-center">
+          <section className="absolute inset-0 w-full h-full flex items-center justify-center px-4 md:px-12">
+            <div className="max-w-6xl w-full grid grid-cols-1 md:flex md:flex-row gap-6 md:gap-8 items-center md:items-stretch justify-center">
               
               {/* Left Card: Details & How It Works */}
-              <div id="section-2-left" className="liquid-glass-card w-full md:w-3/5 p-8 md:p-10 pointer-events-auto opacity-0 text-left flex flex-col justify-between">
+              <div id="section-2-left" className="liquid-glass-card col-start-1 row-start-1 w-full md:w-3/5 p-6 md:p-10 pointer-events-auto opacity-0 text-left flex flex-col justify-between">
                 <div>
                   <div className="inline-flex items-center gap-2 border border-cyan-500/20 bg-cyan-950/10 px-3 py-1 rounded-full text-[10px] text-cyan-400 mb-4 font-mono">
                     <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
                     01 / HOST & PLANNERS PORTAL
                   </div>
-                  <h2 className="font-sans font-bold text-2xl md:text-3xl lg:text-4xl text-neutral-100 tracking-tight leading-tight mb-4">
+                  <h2 className="font-sans font-bold text-xl md:text-3xl lg:text-4xl text-neutral-100 tracking-tight leading-tight mb-4">
                     Professional control. Frictionless collection.
                   </h2>
                   <p className="text-neutral-300 text-xs md:text-sm leading-relaxed mb-6 font-sans">
@@ -737,8 +751,8 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Right Card: Live Venue Mirror Demo (Slightly shorter) */}
-              <div id="section-2-right" className="liquid-glass-card-purple w-full md:w-2/5 p-6 pointer-events-auto opacity-0 text-left flex flex-col justify-between self-center md:h-auto min-h-[320px]">
+              {/* Right Card: Live Venue Mirror Demo */}
+              <div id="section-2-right" className="liquid-glass-card-purple col-start-1 row-start-1 w-full md:w-2/5 p-6 pointer-events-auto opacity-0 text-left flex flex-col justify-between self-center md:h-auto min-h-[320px]">
                 <div>
                   <div className="flex items-center justify-between mb-4 border-b border-neutral-800/50 pb-3">
                     <div className="flex items-center gap-2">
@@ -796,16 +810,16 @@ export default function Home() {
           </section>
 
           {/* SECTION 3: THE EPHEMERAL CONSTELLATION ENGINE (40% – 60% Scroll) */}
-          <section className="absolute inset-0 w-full h-full flex items-center justify-center px-6 md:px-12">
-            <div className="max-w-6xl w-full flex flex-col md:flex-row gap-6 md:gap-8 items-start justify-center">
+          <section className="absolute inset-0 w-full h-full flex items-center justify-center px-4 md:px-12">
+            <div className="max-w-6xl w-full grid grid-cols-1 md:flex md:flex-row gap-6 md:gap-8 items-center md:items-start justify-center">
               
-              {/* Left Card: Security & Privacy Compliance (small, anchored top-left) */}
-              <div id="section-3-left" className="liquid-glass-card-purple w-full md:w-2/5 p-6 pointer-events-auto opacity-0 text-left flex flex-col gap-4 self-start">
+              {/* Left Card: Security & Privacy Compliance */}
+              <div id="section-3-left" className="liquid-glass-card-purple col-start-1 row-start-1 w-full md:w-2/5 p-6 pointer-events-auto opacity-0 text-left flex flex-col gap-4 self-center md:self-start">
                 <div>
                   <div className="text-[10px] font-mono tracking-widest text-purple-400/80 uppercase mb-3">
                     Governance & Trust
                   </div>
-                  <h3 className="text-sm font-bold text-neutral-200 mb-4 font-sans">
+                  <h3 className="text-sm md:text-base font-bold text-neutral-200 mb-4 font-sans">
                     Built for enterprise IT compliance.
                   </h3>
                   <ul className="flex flex-col gap-4">
@@ -839,14 +853,14 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Right Card: Use Case Tabs Matrix (large) */}
-              <div id="section-3-right" className="liquid-glass-card w-full md:w-3/5 p-8 md:p-10 pointer-events-auto opacity-0 text-left flex flex-col justify-between">
+              {/* Right Card: Use Case Tabs Matrix */}
+              <div id="section-3-right" className="liquid-glass-card col-start-1 row-start-1 w-full md:w-3/5 p-6 md:p-10 pointer-events-auto opacity-0 text-left flex flex-col justify-between">
                 <div>
                   <div className="inline-flex items-center gap-2 border border-purple-500/20 bg-purple-950/10 px-3 py-1 rounded-full text-[10px] text-purple-400 mb-4 font-mono">
                     <span className="w-2 h-2 rounded-full bg-purple-400 animate-pulse" />
                     02 / AUDIENCE MATRIX
                   </div>
-                  <h2 className="font-sans font-bold text-2xl md:text-3xl lg:text-4xl text-neutral-100 tracking-tight leading-tight mb-4">
+                  <h2 className="font-sans font-bold text-xl md:text-3xl lg:text-4xl text-neutral-100 tracking-tight leading-tight mb-4">
                     Tailored solutions for every event.
                   </h2>
                   <p className="text-neutral-300 text-xs md:text-sm leading-relaxed mb-6 font-sans font-light">
@@ -854,36 +868,36 @@ export default function Home() {
                   </p>
 
                   {/* Dynamic Tabs */}
-                  <div className="flex gap-2 mb-6 border-b border-neutral-800/80 pb-3 overflow-x-auto">
+                  <div className="flex gap-2 mb-6 border-b border-neutral-800/80 pb-3 overflow-x-auto custom-scrollbar-hide">
                     <button
                       onClick={() => setActiveUseCase("schools")}
-                      className={`text-xs font-mono font-semibold px-4 py-2 rounded-lg transition-all shrink-0 ${
+                      className={`text-[10px] md:text-xs font-mono font-semibold px-4 py-2 rounded-lg transition-all shrink-0 ${
                         activeUseCase === "schools"
                           ? "bg-purple-500/20 border border-purple-500/40 text-purple-300"
                           : "text-neutral-400 hover:text-neutral-300"
                       }`}
                     >
-                      Schools & Universities
+                      Schools
                     </button>
                     <button
                       onClick={() => setActiveUseCase("planners")}
-                      className={`text-xs font-mono font-semibold px-4 py-2 rounded-lg transition-all shrink-0 ${
+                      className={`text-[10px] md:text-xs font-mono font-semibold px-4 py-2 rounded-lg transition-all shrink-0 ${
                         activeUseCase === "planners"
                           ? "bg-purple-500/20 border border-purple-500/40 text-purple-300"
                           : "text-neutral-400 hover:text-neutral-300"
                       }`}
                     >
-                      Event Planners
+                      Planners
                     </button>
                     <button
                       onClick={() => setActiveUseCase("corporate")}
-                      className={`text-xs font-mono font-semibold px-4 py-2 rounded-lg transition-all shrink-0 ${
+                      className={`text-[10px] md:text-xs font-mono font-semibold px-4 py-2 rounded-lg transition-all shrink-0 ${
                         activeUseCase === "corporate"
                           ? "bg-purple-500/20 border border-purple-500/40 text-purple-300"
                           : "text-neutral-400 hover:text-neutral-300"
                       }`}
                     >
-                      Corporate Conferences
+                      Corporate
                     </button>
                   </div>
 
@@ -893,7 +907,7 @@ export default function Home() {
                       <div className="animate-[fadeIn_0.4s_ease-out]">
                         <h4 className="text-xs font-semibold text-neutral-200 mb-2 font-mono text-purple-400">✓ Safe, Private Academic Albums</h4>
                         <p className="text-[11px] md:text-xs text-neutral-300 leading-relaxed font-sans font-light">
-                          GDPR & FERPA compliant photo management. Keep graduation galleries secure, verify student uploading credentials, filter out sensitive documents, and distribute graduation ceremony photos to students safely.
+                          GDPR & FERPA compliant photo management. Keep graduation galleries secure, verify student credentials, and distribute ceremony photos safely.
                         </p>
                       </div>
                     )}
@@ -901,15 +915,15 @@ export default function Home() {
                       <div className="animate-[fadeIn_0.4s_ease-out]">
                         <h4 className="text-xs font-semibold text-neutral-200 mb-2 font-mono text-purple-400">✓ High-Res White-Label Galleries</h4>
                         <p className="text-[11px] md:text-xs text-neutral-300 leading-relaxed font-sans font-light">
-                          Add custom wedding or festival branding, export high-resolution original RAW files, offer slide casting, and sell customized albums directly to organizers or guests.
+                          Add custom branding, export original RAW files, offer slide casting, and sell customized albums directly to guests.
                         </p>
                       </div>
                     )}
                     {activeUseCase === "corporate" && (
                       <div className="animate-[fadeIn_0.4s_ease-out]">
-                        <h4 className="text-xs font-semibold text-neutral-200 mb-2 font-mono text-purple-400">✓ Secure Corporate Network Integration</h4>
+                        <h4 className="text-xs font-semibold text-neutral-200 mb-2 font-mono text-purple-400">✓ Secure Corporate Integration</h4>
                         <p className="text-[11px] md:text-xs text-neutral-300 leading-relaxed font-sans font-light">
-                          Enforce domain authentication, add corporate logo overlays and sponsor watermarks to attendee-uploaded photos, block non-compliant content, and track dashboard interaction metrics.
+                          Enforce domain authentication, add corporate logo overlays, block non-compliant content, and track metrics.
                         </p>
                       </div>
                     )}
@@ -921,20 +935,20 @@ export default function Home() {
           </section>
 
           {/* SECTION 4: THE COLLECTIVE MOSAIC MONUMENT (60% – 80% Scroll) */}
-          <section className="absolute inset-0 w-full h-full flex items-center justify-center px-6">
-            <div className="max-w-6xl w-full flex flex-col md:flex-row gap-6 md:gap-8 items-stretch justify-center">
+          <section className="absolute inset-0 w-full h-full flex items-center justify-center px-4 md:px-12">
+            <div className="max-w-6xl w-full grid grid-cols-1 md:flex md:flex-row gap-6 md:gap-8 items-center md:items-stretch justify-center">
               
               {/* Left Card: Waitlist Call-to-action */}
-              <div id="section-4-left" className="liquid-glass-card w-full md:w-3/5 p-8 md:p-10 pointer-events-auto opacity-0 text-left flex flex-col justify-between">
+              <div id="section-4-left" className="liquid-glass-card col-start-1 row-start-1 w-full md:w-3/5 p-6 md:p-10 pointer-events-auto opacity-0 text-left flex flex-col justify-between">
                 <div>
                   <span className="text-xs font-mono tracking-[0.25em] text-cyan-400 uppercase mb-4 block">
                     03 / DELIVER THE VALUE
                   </span>
-                  <h2 className="font-sans font-bold text-2xl md:text-3xl lg:text-4xl text-neutral-100 tracking-tight leading-tight mb-4">
+                  <h2 className="font-sans font-bold text-xl md:text-3xl lg:text-4xl text-neutral-100 tracking-tight leading-tight mb-4">
                     Deliver beautiful, curated event galleries.
                   </h2>
                   <p className="text-neutral-300 text-xs md:text-sm leading-relaxed mb-6 font-sans font-light">
-                    Organize, brand, and distribute collective event galleries instantly. Join our waitlist to bring Momenta to your next wedding, graduation, conference, or organization event.
+                    Organize, brand, and distribute collective event galleries instantly. Join our waitlist to bring Momenta to your next event.
                   </p>
                 </div>
 
@@ -945,7 +959,7 @@ export default function Home() {
                       <form onSubmit={handleWaitlistSubmit} className="flex flex-col sm:flex-row gap-2 border border-neutral-800/80 bg-black/50 p-2 rounded-2xl sm:rounded-full">
                         <input
                           type="email"
-                          placeholder="Enter your school or company email"
+                          placeholder="Enter your email"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           required
@@ -975,14 +989,14 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Right Card: FAQ Accordion (Slightly shorter) */}
-              <div id="section-4-right" className="liquid-glass-card-purple w-full md:w-2/5 p-6 pointer-events-auto opacity-0 text-left flex flex-col justify-between self-center md:h-auto min-h-[300px]">
+              {/* Right Card: FAQ Accordion */}
+              <div id="section-4-right" className="liquid-glass-card-purple col-start-1 row-start-1 w-full md:w-2/5 p-6 pointer-events-auto opacity-0 text-left flex flex-col justify-between self-center md:h-auto min-h-[300px]">
                 <div>
                   <span className="text-[10px] font-mono tracking-widest text-cyan-400/80 uppercase mb-4 block">
                     Frequently Asked Questions
                   </span>
                   
-                  <div className="flex flex-col gap-3 max-h-[200px] overflow-y-auto pr-2 custom-scrollbar">
+                  <div className="flex flex-col gap-3 max-h-[220px] overflow-y-auto pr-2 custom-scrollbar">
                     <details className="faq-item group border-b border-neutral-800/60 pb-3" open>
                       <summary className="flex justify-between items-center text-xs font-semibold text-neutral-200 cursor-pointer list-none select-none focus:outline-none">
                         <span>Do guests need to download an app?</span>
@@ -1005,21 +1019,11 @@ export default function Home() {
 
                     <details className="faq-item group border-b border-neutral-800/60 pb-3">
                       <summary className="flex justify-between items-center text-xs font-semibold text-neutral-200 cursor-pointer list-none select-none focus:outline-none">
-                        <span>How is moderation enforced?</span>
-                        <span className="text-cyan-400 transition-transform duration-300 group-open:rotate-45">+</span>
-                      </summary>
-                      <p className="text-[10px] text-neutral-400 leading-relaxed mt-2 pl-1 font-light">
-                        Our dashboard offers manual and automated content screening. No photo is displayed on live screens or shared without admin approval.
-                      </p>
-                    </details>
-
-                    <details className="faq-item group border-b border-neutral-800/60 pb-3">
-                      <summary className="flex justify-between items-center text-xs font-semibold text-neutral-200 cursor-pointer list-none select-none focus:outline-none">
                         <span>Is there support for offline?</span>
                         <span className="text-cyan-400 transition-transform duration-300 group-open:rotate-45">+</span>
                       </summary>
                       <p className="text-[10px] text-neutral-400 leading-relaxed mt-2 pl-1 font-light">
-                        Yes. Photos captured offline are queued securely in the browser&apos;s cache and uploaded automatically once cellular service is restored.
+                        Yes. Photos captured offline are queued securely in the browser&apos;s cache and uploaded automatically once service is restored.
                       </p>
                     </details>
                   </div>
