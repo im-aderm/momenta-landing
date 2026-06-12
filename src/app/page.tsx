@@ -235,12 +235,22 @@ export default function Home() {
         scrub: true,
       }
     });
-    s2Tl.fromTo("#section-2-left", { autoAlpha: 0, x: -100 }, { autoAlpha: 1, x: 0, duration: 0.4 }, 0)
-        .fromTo("#section-2-right", { autoAlpha: 0, x: 100, scale: 0.9 }, { autoAlpha: 1, x: 0, scale: 0.95, duration: 0.4 }, 0.05)
-        .fromTo("#step-1", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 0.2)
-        .fromTo("#step-2", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 0.4)
-        .fromTo("#step-3", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 0.6)
-        .to(["#section-2-left", "#section-2-right"], { autoAlpha: 0, y: -80, duration: 0.4, delay: 0.2 });
+    
+    if (window.innerWidth > 992) {
+      // Desktop: Parallel reveal
+      s2Tl.fromTo("#section-2-left", { autoAlpha: 0, x: -100 }, { autoAlpha: 1, x: 0, duration: 0.4 }, 0)
+          .fromTo("#section-2-right", { autoAlpha: 0, x: 100, scale: 0.9 }, { autoAlpha: 1, x: 0, scale: 0.95, duration: 0.4 }, 0.05)
+          .fromTo("#step-1", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 0.2)
+          .fromTo("#step-2", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 0.4)
+          .fromTo("#step-3", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 0.6)
+          .to(["#section-2-left", "#section-2-right"], { autoAlpha: 0, y: -80, duration: 0.4, delay: 0.2 });
+    } else {
+      // Mobile/Tablet: Sequential reveal (one at a time)
+      s2Tl.fromTo("#section-2-left", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 0)
+          .to("#section-2-left", { autoAlpha: 0, y: -50, duration: 0.4 }, 0.5)
+          .fromTo("#section-2-right", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 0.6)
+          .to("#section-2-right", { autoAlpha: 0, y: -50, duration: 0.4 }, 1.1);
+    }
 
     // Section 3 Fade In & Out
     const s3Tl = gsap.timeline({
@@ -251,9 +261,19 @@ export default function Home() {
         scrub: true,
       }
     });
-    s3Tl.fromTo("#section-3-left", { autoAlpha: 0, x: -100 }, { autoAlpha: 1, x: 0, duration: 0.4 }, 0)
-        .fromTo("#section-3-right", { autoAlpha: 0, x: 100, scale: 0.9 }, { autoAlpha: 1, x: 0, scale: 0.95, duration: 0.4 }, 0.05)
-        .to(["#section-3-left", "#section-3-right"], { autoAlpha: 0, y: -80, duration: 0.4, delay: 0.2 });
+
+    if (window.innerWidth > 992) {
+      // Desktop: Parallel reveal
+      s3Tl.fromTo("#section-3-left", { autoAlpha: 0, x: -100 }, { autoAlpha: 1, x: 0, duration: 0.4 }, 0)
+          .fromTo("#section-3-right", { autoAlpha: 0, x: 100, scale: 0.9 }, { autoAlpha: 1, x: 0, scale: 0.95, duration: 0.4 }, 0.05)
+          .to(["#section-3-left", "#section-3-right"], { autoAlpha: 0, y: -80, duration: 0.4, delay: 0.2 });
+    } else {
+      // Mobile/Tablet: Sequential reveal
+      s3Tl.fromTo("#section-3-right", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 0)
+          .to("#section-3-right", { autoAlpha: 0, y: -50, duration: 0.4 }, 0.5)
+          .fromTo("#section-3-left", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 0.6)
+          .to("#section-3-left", { autoAlpha: 0, y: -50, duration: 0.4 }, 1.1);
+    }
 
     // Section 4 Fade In
     const s4Tl = gsap.timeline({
@@ -264,8 +284,17 @@ export default function Home() {
         scrub: true,
       }
     });
-    s4Tl.fromTo("#section-4-left", { autoAlpha: 0, x: -100 }, { autoAlpha: 1, x: 0, duration: 0.4 }, 0)
-        .fromTo("#section-4-right", { autoAlpha: 0, x: 100, scale: 0.9 }, { autoAlpha: 1, x: 0, scale: 0.95, duration: 0.4 }, 0.05);
+
+    if (window.innerWidth > 992) {
+      // Desktop: Parallel reveal
+      s4Tl.fromTo("#section-4-left", { autoAlpha: 0, x: -100 }, { autoAlpha: 1, x: 0, duration: 0.4 }, 0)
+          .fromTo("#section-4-right", { autoAlpha: 0, x: 100, scale: 0.9 }, { autoAlpha: 1, x: 0, scale: 0.95, duration: 0.4 }, 0.05);
+    } else {
+      // Mobile/Tablet: Sequential reveal
+      s4Tl.fromTo("#section-4-left", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 0)
+          .to("#section-4-left", { autoAlpha: 0, y: -50, duration: 0.4 }, 0.5)
+          .fromTo("#section-4-right", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 0.6);
+    }
 
     // Fade-in navigation bar on load
     gsap.fromTo(

@@ -29,6 +29,7 @@ export default function MomentaCanvas({
   // Performance caching refs
   const dimensionsRef = useRef({ width: 0, height: 0, dpr: 1 });
   const lastTimeRef = useRef<number | null>(null);
+  const lastDrawnFrameRef = useRef<number>(-1);
   const frameCountRef = useRef(0);
 
   // Keep scroll progress updated in ref for immediate access in the tick loop
@@ -91,6 +92,9 @@ export default function MomentaCanvas({
     const baseFrameIndex = progress * (TOTAL_FRAMES - 1);
     const frameIndex = Math.floor((baseFrameIndex + idleOffset) % TOTAL_FRAMES);
 
+    // DIRTY CHECK: Skip drawing if we're already showing this frame
+    if (frameIndex === lastDrawnFrameRef.current) return;
+
     const img = imagesRef.current[frameIndex];
     if (!img || !img.complete) return;
 
@@ -115,6 +119,9 @@ export default function MomentaCanvas({
 
     // No clearRect needed for full-bleed JPEGs, saves fill performance
     ctx.drawImage(img, drawX, drawY, drawWidth, drawHeight);
+    
+    // Update last drawn frame
+    lastDrawnFrameRef.current = frameIndex;
   };
 
   // Canvas resize handler — cache dimensions here to avoid layout thrashing in tick
@@ -123,7 +130,8 @@ export default function MomentaCanvas({
       const canvas = canvasRef.current;
       if (!canvas) return;
 
-      const dpr = window.devicePixelRatio || 1;
+      // PERFORMANCE: Cap DPR at 1.5 to reduce pixel fill workload on mobile
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const rect = canvas.getBoundingClientRect();
       const width = rect.width;
       const height = rect.height;
@@ -133,9 +141,11 @@ export default function MomentaCanvas({
       
       dimensionsRef.current = { width, height, dpr };
 
-      const ctx = canvas.getContext("2d");
+      const ctx = canvas.getContext("2d", { alpha: false });
       if (ctx) {
         ctx.scale(dpr, dpr);
+        // Force a redraw on resize
+        lastDrawnFrameRef.current = -1;
         drawFrame(ctx, currentScrollRef.current, idleOffsetRef.current);
       }
     };
