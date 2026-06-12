@@ -398,28 +398,28 @@ export default function Home() {
           <div className="nav-links hidden md:flex items-center gap-8">
             <a 
               href="#section-1" 
-              className={`nav-link text-xs tracking-widest font-semibold transition-colors duration-500 ${activeSection === "overview" ? "text-cyan-400" : ""}`} 
+              className={`nav-link text-xs tracking-widest font-semibold transition-all duration-500 ${activeSection === "overview" ? "active text-cyan-400" : ""}`} 
               onClick={() => playClickSfx()}
             >
               Overview
             </a>
             <a 
               href="#section-2" 
-              className={`nav-link text-xs tracking-widest font-semibold transition-colors duration-500 ${activeSection === "organizers" ? "text-cyan-400" : ""}`} 
+              className={`nav-link text-xs tracking-widest font-semibold transition-all duration-500 ${activeSection === "organizers" ? "active text-cyan-400" : ""}`} 
               onClick={() => playClickSfx()}
             >
               For Organizers
             </a>
             <a 
               href="#section-3" 
-              className={`nav-link text-xs tracking-widest font-semibold transition-colors duration-500 ${activeSection === "privacy" ? "text-cyan-400" : ""}`} 
+              className={`nav-link text-xs tracking-widest font-semibold transition-all duration-500 ${activeSection === "privacy" ? "active text-cyan-400" : ""}`} 
               onClick={() => playClickSfx()}
             >
               Privacy & Security
             </a>
             <a 
               href="#section-4" 
-              className={`nav-link text-xs tracking-widest font-semibold transition-colors duration-500 ${activeSection === "relive" ? "text-cyan-400" : ""}`} 
+              className={`nav-link text-xs tracking-widest font-semibold transition-all duration-500 ${activeSection === "relive" ? "active text-cyan-400" : ""}`} 
               onClick={() => playClickSfx()}
             >
               Relive
@@ -431,14 +431,6 @@ export default function Home() {
               Join Waitlist
             </a>
           </div>
-        </div>
-        
-        {/* Nav Progress Bar */}
-        <div className="absolute bottom-0 left-0 w-full h-[1px] bg-white/5 overflow-hidden">
-          <div 
-            className="h-full bg-gradient-to-r from-cyan-500 via-purple-500 to-cyan-500 transition-all duration-300 ease-out"
-            style={{ width: `${scrollProgress * 100}%` }}
-          />
         </div>
       </nav>
 
