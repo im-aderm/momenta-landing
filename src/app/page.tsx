@@ -18,6 +18,9 @@ export default function Home() {
   const [waitlistError, setWaitlistError] = useState("");
   const [waitlistMessage, setWaitlistMessage] = useState("");
   
+  // UI states
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  
   // Use Case selector state
   const [activeUseCase, setActiveUseCase] = useState<"schools" | "planners" | "corporate">("schools");
   
@@ -395,6 +398,7 @@ export default function Home() {
             Momenta
           </a>
 
+          {/* Desktop Links */}
           <div className="nav-links hidden md:flex items-center gap-8">
             <a 
               href="#section-1" 
@@ -426,8 +430,77 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="nav-cta">
+          <div className="nav-cta hidden md:flex">
             <a href="#section-4" className="btn btn-nav font-sans font-semibold text-xs tracking-wider" onClick={() => playClickSfx()}>
+              Join Waitlist
+            </a>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button 
+            className={`mobile-menu-btn md:hidden flex flex-col justify-center gap-1.5 z-[1001]`}
+            onClick={() => {
+              setMobileMenuOpen(!mobileMenuOpen);
+              playClickSfx();
+            }}
+          >
+            <span className={`w-6 h-[1.5px] bg-white transition-all duration-300 ${mobileMenuOpen ? "rotate-45 translate-y-[7.5px]" : ""}`} />
+            <span className={`w-6 h-[1.5px] bg-white transition-all duration-300 ${mobileMenuOpen ? "opacity-0" : ""}`} />
+            <span className={`w-6 h-[1.5px] bg-white transition-all duration-300 ${mobileMenuOpen ? "-rotate-45 -translate-y-[7.5px]" : ""}`} />
+          </button>
+        </div>
+
+        {/* Mobile Navigation Menu Overlay */}
+        <div className={`mobile-nav-menu flex md:hidden ${mobileMenuOpen ? "active" : ""}`}>
+          <a 
+            href="#section-1" 
+            className={`mobile-nav-link text-lg tracking-widest font-semibold ${activeSection === "overview" ? "text-cyan-400" : ""}`} 
+            onClick={() => {
+              setMobileMenuOpen(false);
+              playClickSfx();
+            }}
+          >
+            Overview
+          </a>
+          <a 
+            href="#section-2" 
+            className={`mobile-nav-link text-lg tracking-widest font-semibold ${activeSection === "organizers" ? "text-cyan-400" : ""}`} 
+            onClick={() => {
+              setMobileMenuOpen(false);
+              playClickSfx();
+            }}
+          >
+            For Organizers
+          </a>
+          <a 
+            href="#section-3" 
+            className={`mobile-nav-link text-lg tracking-widest font-semibold ${activeSection === "privacy" ? "text-cyan-400" : ""}`} 
+            onClick={() => {
+              setMobileMenuOpen(false);
+              playClickSfx();
+            }}
+          >
+            Privacy & Security
+          </a>
+          <a 
+            href="#section-4" 
+            className={`mobile-nav-link text-lg tracking-widest font-semibold ${activeSection === "relive" ? "text-cyan-400" : ""}`} 
+            onClick={() => {
+              setMobileMenuOpen(false);
+              playClickSfx();
+            }}
+          >
+            Relive
+          </a>
+          <div className="mobile-nav-cta pt-4 border-t border-white/10 mt-2">
+            <a 
+              href="#section-4" 
+              className="bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold text-xs tracking-[0.2em] uppercase px-8 py-4 rounded-full inline-block text-center w-full"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                playClickSfx();
+              }}
+            >
               Join Waitlist
             </a>
           </div>
