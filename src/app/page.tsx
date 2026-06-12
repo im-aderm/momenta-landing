@@ -23,10 +23,19 @@ export default function Home() {
   
   // Scrollytelling states
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState("overview");
   const [fps, setFps] = useState(60);
   const [preloaderFinished, setPreloaderFinished] = useState(false);
   const [preloaderProgress, setPreloaderProgress] = useState(0);
   const [preloaderMessage, setPreloaderMessage] = useState("INITIALIZING COGNITIVE CORE...");
+
+  // Update active section based on scroll progress
+  useEffect(() => {
+    if (scrollProgress < 0.2) setActiveSection("overview");
+    else if (scrollProgress < 0.45) setActiveSection("organizers");
+    else if (scrollProgress < 0.7) setActiveSection("privacy");
+    else setActiveSection("relive");
+  }, [scrollProgress]);
 
   // Element references
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -366,10 +375,34 @@ export default function Home() {
           </a>
 
           <div className="nav-links hidden md:flex items-center gap-8">
-            <a href="#section-1" className="nav-link text-xs tracking-widest font-semibold" onClick={() => playClickSfx()}>Overview</a>
-            <a href="#section-2" className="nav-link text-xs tracking-widest font-semibold" onClick={() => playClickSfx()}>For Organizers</a>
-            <a href="#section-3" className="nav-link text-xs tracking-widest font-semibold" onClick={() => playClickSfx()}>Privacy & Security</a>
-            <a href="#section-4" className="nav-link text-xs tracking-widest font-semibold" onClick={() => playClickSfx()}>Relive</a>
+            <a 
+              href="#section-1" 
+              className={`nav-link text-xs tracking-widest font-semibold transition-colors duration-500 ${activeSection === "overview" ? "text-cyan-400" : ""}`} 
+              onClick={() => playClickSfx()}
+            >
+              Overview
+            </a>
+            <a 
+              href="#section-2" 
+              className={`nav-link text-xs tracking-widest font-semibold transition-colors duration-500 ${activeSection === "organizers" ? "text-cyan-400" : ""}`} 
+              onClick={() => playClickSfx()}
+            >
+              For Organizers
+            </a>
+            <a 
+              href="#section-3" 
+              className={`nav-link text-xs tracking-widest font-semibold transition-colors duration-500 ${activeSection === "privacy" ? "text-cyan-400" : ""}`} 
+              onClick={() => playClickSfx()}
+            >
+              Privacy & Security
+            </a>
+            <a 
+              href="#section-4" 
+              className={`nav-link text-xs tracking-widest font-semibold transition-colors duration-500 ${activeSection === "relive" ? "text-cyan-400" : ""}`} 
+              onClick={() => playClickSfx()}
+            >
+              Relive
+            </a>
           </div>
 
           <div className="nav-cta">
@@ -377,6 +410,14 @@ export default function Home() {
               Join Waitlist
             </a>
           </div>
+        </div>
+        
+        {/* Nav Progress Bar */}
+        <div className="absolute bottom-0 left-0 w-full h-[1px] bg-white/5 overflow-hidden">
+          <div 
+            className="h-full bg-gradient-to-r from-cyan-500 via-purple-500 to-cyan-500 transition-all duration-300 ease-out"
+            style={{ width: `${scrollProgress * 100}%` }}
+          />
         </div>
       </nav>
 

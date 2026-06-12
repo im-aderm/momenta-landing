@@ -21,6 +21,9 @@ export default function MomentaCanvas({
   const imagesRef = useRef<HTMLImageElement[]>([]);
   const scrollProgressRef = useRef(0);
   const currentScrollRef = useRef(0);
+  const idleOffsetRef = useRef(0);
+  const lastScrollTimeRef = useRef(Date.now());
+  const lastReportedScrollRef = useRef(0);
   const requestRef = useRef<number | null>(null);
   
   // High-performance properties for FPS monitoring
@@ -29,6 +32,10 @@ export default function MomentaCanvas({
 
   // Keep scroll progress updated in ref for immediate access in the tick loop
   useEffect(() => {
+    if (scrollProgress !== lastReportedScrollRef.current) {
+      lastScrollTimeRef.current = Date.now();
+      lastReportedScrollRef.current = scrollProgress;
+    }
     scrollProgressRef.current = scrollProgress;
   }, [scrollProgress]);
 
@@ -75,12 +82,12 @@ export default function MomentaCanvas({
     ctx: CanvasRenderingContext2D,
     progress: number,
     width: number,
-    height: number
+    height: number,
+    idleOffset: number
   ) => {
-    const frameIndex = Math.min(
-      Math.max(0, Math.floor(progress * (TOTAL_FRAMES - 1))),
-      TOTAL_FRAMES - 1
-    );
+    // Combine scroll progress with idle drift for continuous motion
+    const baseFrameIndex = progress * (TOTAL_FRAMES - 1);
+    const frameIndex = Math.floor((baseFrameIndex + idleOffset) % TOTAL_FRAMES);
 
     const img = imagesRef.current[frameIndex];
     if (!img || !img.complete || img.naturalWidth === 0) return;
@@ -124,7 +131,7 @@ export default function MomentaCanvas({
       const ctx = canvas.getContext("2d");
       if (ctx) {
         ctx.scale(dpr, dpr);
-        drawFrame(ctx, currentScrollRef.current, rect.width, rect.height);
+        drawFrame(ctx, currentScrollRef.current, rect.width, rect.height, idleOffsetRef.current);
       }
     };
 
@@ -159,6 +166,17 @@ export default function MomentaCanvas({
         currentScrollRef.current = scrollProgressRef.current;
       }
 
+      // Handle Idle Drift Logic
+      const isIdle = Date.now() - lastScrollTimeRef.current > 2000;
+      if (isIdle) {
+        // Slowly advance frames when user is inactive (0.2 frames per refresh at 60fps ~ 12fps)
+        idleOffsetRef.current += 0.2;
+      } else {
+        // Rapidly but smoothly decay idle offset when user interacts
+        idleOffsetRef.current *= 0.9;
+        if (idleOffsetRef.current < 0.1) idleOffsetRef.current = 0;
+      }
+
       const dpr = window.devicePixelRatio || 1;
       const rect = canvas.getBoundingClientRect();
       
@@ -173,7 +191,7 @@ export default function MomentaCanvas({
 
       ctx.save();
       ctx.scale(dpr, dpr);
-      drawFrame(ctx, currentScrollRef.current, rect.width, rect.height);
+      drawFrame(ctx, currentScrollRef.current, rect.width, rect.height, idleOffsetRef.current);
       ctx.restore();
 
       // Monitor performance and report FPS
