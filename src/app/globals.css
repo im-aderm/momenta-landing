@@ -531,6 +531,33 @@ p {
 /* Deep black base overlay — sits directly above the video frames */
 
 
+/* Deep cinematic overlay for background frames */
+.frame-dark-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0.7) 60%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* High-readability text border for tagline */
+.tagline-border {
+  text-shadow: 
+    -1px -1px 0 rgba(255, 255, 255, 0.15),  
+     1px -1px 0 rgba(255, 255, 255, 0.15),
+    -1px  1px 0 rgba(255, 255, 255, 0.15),
+     1px  1px 0 rgba(255, 255, 255, 0.15),
+     0 0 20px rgba(0, 0, 0, 0.5);
+}
+
 .atmosphere-overlay {
   position: absolute;
   top: 0;

@@ -268,6 +268,39 @@ export default function Home() {
       { opacity: 1, y: 0, duration: 1.2, delay: 0.4, ease: "power4.out" }
     );
 
+    // Cinematic Hero Entrance Animation
+    const heroTl = gsap.timeline({ delay: 0.8 });
+    
+    heroTl.fromTo("#hero-eyebrow", 
+      { autoAlpha: 0, y: 20 }, 
+      { autoAlpha: 1, y: 0, duration: 1, ease: "power3.out" }
+    )
+    .fromTo("#hero-headline", 
+      { autoAlpha: 0, scale: 0.9, filter: "blur(10px)" }, 
+      { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 1.5, ease: "expo.out" }, 
+      "-=0.6"
+    )
+    .fromTo("#hero-subtitle", 
+      { autoAlpha: 0, y: 20 }, 
+      { autoAlpha: 1, y: 0, duration: 1, ease: "power3.out" }, 
+      "-=1"
+    )
+    .fromTo(".hero-cta-btn", 
+      { autoAlpha: 0, y: 30 }, 
+      { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.2, ease: "back.out(1.7)" }, 
+      "-=0.6"
+    )
+    .fromTo("#hero-trust", 
+      { autoAlpha: 0 }, 
+      { autoAlpha: 0.6, duration: 1 }, 
+      "-=0.4"
+    )
+    .fromTo("#hero-scroll-prompt", 
+      { autoAlpha: 0, y: -20 }, 
+      { autoAlpha: 0.4, y: 0, duration: 1.2, ease: "power2.out" }, 
+      "-=0.2"
+    );
+
     // Scroll header scrollbar listener
     const handleScroll = () => {
       const scrollTop = window.scrollY;
@@ -428,7 +461,7 @@ export default function Home() {
             <div id="section-text-1" className="pointer-events-auto flex flex-col items-center gap-8 max-w-5xl">
 
               {/* Cinematic Eyebrow */}
-              <div className="flex flex-col items-center gap-3">
+              <div id="hero-eyebrow" className="flex flex-col items-center gap-3 opacity-0">
                 <div className="h-px w-12 bg-gradient-to-r from-transparent via-cyan-400 to-transparent" />
                 <span className="text-[10px] font-mono tracking-[0.5em] text-cyan-400 uppercase opacity-80">
                   Collective Memory Infrastructure
@@ -436,7 +469,7 @@ export default function Home() {
               </div>
 
               {/* Main Headline with Split Aesthetic */}
-              <div className="relative group cursor-default">
+              <div id="hero-headline" className="relative group cursor-default opacity-0">
                 <h1 className="font-serif text-7xl md:text-9xl lg:text-[12rem] text-white tracking-tighter leading-[0.8] drop-shadow-2xl transition-transform duration-700 group-hover:scale-[1.02]">
                   Momenta
                 </h1>
@@ -445,8 +478,8 @@ export default function Home() {
               </div>
 
               {/* High-fidelity subtitle */}
-              <div className="flex flex-col items-center gap-4 max-w-2xl">
-                <p className="text-lg md:text-2xl font-light font-sans text-neutral-200 tracking-wide leading-relaxed">
+              <div id="hero-subtitle" className="flex flex-col items-center gap-4 max-w-2xl opacity-0">
+                <p className="text-lg md:text-2xl font-light font-sans text-neutral-200 tracking-wide leading-relaxed tagline-border">
                   Every perspective. One story. 
                   <span className="block mt-1 bg-gradient-to-r from-cyan-300 to-purple-400 bg-clip-text text-transparent font-medium">
                     Securely collected. Intelligently curated.
@@ -460,7 +493,7 @@ export default function Home() {
                 <div className="flex flex-col sm:flex-row gap-4">
                   <a
                     href="#section-4"
-                    className="group relative inline-flex items-center justify-center px-10 py-4 font-bold text-white transition-all duration-300"
+                    className="hero-cta-btn group relative inline-flex items-center justify-center px-10 py-4 font-bold text-white transition-all duration-300 opacity-0"
                     onClick={() => playClickSfx()}
                   >
                     <span className="absolute inset-0 w-full h-full rounded-full bg-gradient-to-br from-purple-600 to-cyan-500 blur-md opacity-40 group-hover:opacity-70 transition-opacity"></span>
@@ -475,7 +508,7 @@ export default function Home() {
                   
                   <a
                     href="#section-2"
-                    className="inline-flex items-center justify-center gap-3 border border-white/10 bg-white/5 backdrop-blur-xl hover:bg-white/10 text-white/70 hover:text-white font-medium text-xs tracking-widest uppercase px-10 py-4 rounded-full transition-all duration-300"
+                    className="hero-cta-btn inline-flex items-center justify-center gap-3 border border-white/10 bg-white/5 backdrop-blur-xl hover:bg-white/10 text-white/70 hover:text-white font-medium text-xs tracking-widest uppercase px-10 py-4 rounded-full transition-all duration-300 opacity-0"
                     onClick={() => playClickSfx()}
                   >
                     Experience
@@ -483,13 +516,13 @@ export default function Home() {
                 </div>
 
                 {/* Trust Signals */}
-                <p className="text-[10px] font-mono text-neutral-500 tracking-[0.2em] uppercase">
+                <p id="hero-trust" className="text-[10px] font-mono text-neutral-500 tracking-[0.2em] uppercase opacity-0">
                   Zero Downloads • SOC2 Compliance • Real-time Sync
                 </p>
               </div>
 
               {/* Scroll Prompt */}
-              <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-40 hover:opacity-100 transition-opacity duration-500">
+              <div id="hero-scroll-prompt" className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-0 hover:opacity-100 transition-opacity duration-500">
                 <span className="text-[9px] font-mono tracking-[0.4em] uppercase text-neutral-400">Scroll to Explore</span>
                 <div className="w-[1px] h-12 bg-gradient-to-b from-cyan-400/50 to-transparent relative overflow-hidden">
                   <div className="absolute top-0 left-0 w-full h-full bg-white animate-[scrollLine_2s_infinite]" />
