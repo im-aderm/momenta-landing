@@ -287,10 +287,28 @@ export default function Home() {
       { autoAlpha: 0, y: 20 }, 
       { autoAlpha: 1, y: 0, duration: 1, ease: "power3.out" }
     )
-    .fromTo("#hero-headline", 
-      { autoAlpha: 0, scale: 0.9, filter: "blur(10px)" }, 
-      { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 1.5, ease: "expo.out" }, 
-      "-=0.6"
+    .set("#hero-headline", { autoAlpha: 1 })
+    .fromTo(".hero-char", 
+      { 
+        autoAlpha: 0, 
+        y: 100,
+        rotateX: -90,
+        filter: "blur(20px)"
+      }, 
+      { 
+        autoAlpha: 1, 
+        y: 0,
+        rotateX: 0,
+        filter: "blur(0px)",
+        duration: 1.8, 
+        stagger: {
+          each: 0.1,
+          from: "start",
+          ease: "sine.inOut"
+        },
+        ease: "expo.out" 
+      }, 
+      "-=0.7"
     )
     .fromTo("#hero-subtitle", 
       { autoAlpha: 0, y: 20 }, 
@@ -514,8 +532,12 @@ export default function Home() {
 
               {/* Main Headline with Split Aesthetic */}
               <div id="hero-headline" className="relative group cursor-default opacity-0">
-                <h1 className="font-serif text-5xl md:text-8xl lg:text-[10rem] text-white tracking-tighter leading-[0.8] drop-shadow-2xl transition-transform duration-700 group-hover:scale-[1.02]">
-                  Momenta
+                <h1 className="font-serif text-5xl md:text-8xl lg:text-[10rem] text-white tracking-tighter leading-[0.8] drop-shadow-2xl transition-transform duration-700 group-hover:scale-[1.02] flex overflow-hidden">
+                  {"Momenta".split("").map((char, i) => (
+                    <span key={i} className="hero-char inline-block">
+                      {char}
+                    </span>
+                  ))}
                 </h1>
                 {/* Decorative underline */}
                 <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-gradient-to-r from-transparent via-purple-500 to-transparent transition-all duration-1000 group-hover:w-full opacity-50" />
