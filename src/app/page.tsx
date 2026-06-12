@@ -457,8 +457,8 @@ export default function Home() {
           <div className="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-hidden">
           
           {/* SECTION 1: HERO — Full-bleed cinematic, high-end editorial tech */}
-          <section className="absolute inset-0 w-full h-full flex flex-col items-center justify-center px-6 text-center">
-            <div id="section-text-1" className="pointer-events-auto flex flex-col items-center gap-8 max-w-5xl">
+          <section className="absolute inset-0 w-full h-full flex flex-col items-center justify-center px-6 pt-16 text-center">
+            <div id="section-text-1" className="pointer-events-auto flex flex-col items-center gap-6 max-w-5xl">
 
               {/* Cinematic Eyebrow */}
               <div id="hero-eyebrow" className="flex flex-col items-center gap-3 opacity-0">
@@ -470,7 +470,7 @@ export default function Home() {
 
               {/* Main Headline with Split Aesthetic */}
               <div id="hero-headline" className="relative group cursor-default opacity-0">
-                <h1 className="font-serif text-7xl md:text-9xl lg:text-[12rem] text-white tracking-tighter leading-[0.8] drop-shadow-2xl transition-transform duration-700 group-hover:scale-[1.02]">
+                <h1 className="font-serif text-5xl md:text-8xl lg:text-[10rem] text-white tracking-tighter leading-[0.8] drop-shadow-2xl transition-transform duration-700 group-hover:scale-[1.02]">
                   Momenta
                 </h1>
                 {/* Decorative underline */}
@@ -479,17 +479,17 @@ export default function Home() {
 
               {/* High-fidelity subtitle */}
               <div id="hero-subtitle" className="flex flex-col items-center gap-4 max-w-2xl opacity-0">
-                <p className="text-lg md:text-2xl font-light font-sans text-neutral-200 tracking-wide leading-relaxed tagline-border">
+                <p className="text-base md:text-xl lg:text-2xl font-light font-sans text-neutral-200 tracking-wide leading-relaxed tagline-border">
                   Every perspective. One story. 
                   <span className="block mt-1 bg-gradient-to-r from-cyan-300 to-purple-400 bg-clip-text text-transparent font-medium">
                     Securely collected. Intelligently curated.
                   </span>
                 </p>
-                <div className="h-12 w-px bg-gradient-to-b from-purple-500/50 to-transparent" />
+                <div className="h-8 w-px bg-gradient-to-b from-purple-500/50 to-transparent" />
               </div>
 
               {/* Intuitive Action Zone */}
-              <div className="flex flex-col items-center gap-6 mt-4">
+              <div className="flex flex-col items-center gap-4 mt-2">
                 <div className="flex flex-col sm:flex-row gap-4">
                   <a
                     href="#section-4"
