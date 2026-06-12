@@ -501,9 +501,9 @@ export default function Home() {
               <span className="hud-label">HARDWARE ACCELERATION</span>
               <div className="text-right">
                 <span className="text-2xl font-bold text-neutral-100">{fps}</span>
-                <span className="text-xs text-neutral-500 font-medium ml-1">FPS</span>
+                <span className="text-xs text-neutral-400 font-medium ml-1">FPS</span>
               </div>
-              <span className="hud-subvalue text-neutral-500">60 FPS LOCKED TARGET</span>
+              <span className="hud-subvalue text-neutral-400">60 FPS LOCKED TARGET</span>
             </div>
           </div>
 
@@ -582,14 +582,14 @@ export default function Home() {
                 </div>
 
                 {/* Trust Signals */}
-                <p id="hero-trust" className="text-[10px] font-mono text-neutral-500 tracking-[0.2em] uppercase opacity-0">
+                <p id="hero-trust" className="text-[10px] font-mono text-neutral-400 tracking-[0.2em] uppercase opacity-0">
                   Zero Downloads • SOC2 Compliance • Real-time Sync
                 </p>
               </div>
 
               {/* Scroll Prompt */}
               <div id="hero-scroll-prompt" className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-0 hover:opacity-100 transition-opacity duration-500">
-                <span className="text-[9px] font-mono tracking-[0.4em] uppercase text-neutral-400">Scroll to Explore</span>
+                <span className="text-[9px] font-mono tracking-[0.4em] uppercase text-neutral-300">Scroll to Explore</span>
                 <div className="w-[1px] h-12 bg-gradient-to-b from-cyan-400/50 to-transparent relative overflow-hidden">
                   <div className="absolute top-0 left-0 w-full h-full bg-white animate-[scrollLine_2s_infinite]" />
                 </div>
@@ -612,14 +612,14 @@ export default function Home() {
                   <h2 className="font-sans font-bold text-2xl md:text-3xl lg:text-4xl text-neutral-100 tracking-tight leading-tight mb-4">
                     Professional control. Frictionless collection.
                   </h2>
-                  <p className="text-neutral-400 text-xs md:text-sm leading-relaxed mb-6 font-sans">
+                  <p className="text-neutral-300 text-xs md:text-sm leading-relaxed mb-6 font-sans">
                     No apps or logins required. Attendees simply scan the QR code to upload photos directly from their phone's native browser. Organizers get a powerful, real-time curation dashboard to filter, moderate, and compile high-resolution event folders.
                   </p>
                 </div>
 
                 {/* 3-Step Flow */}
                 <div className="border-t border-neutral-800/80 pt-6 mt-auto relative">
-                  <span className="text-[10px] text-neutral-500 uppercase tracking-widest font-semibold font-mono block mb-6">
+                  <span className="text-[10px] text-neutral-400 uppercase tracking-widest font-semibold font-mono block mb-6">
                     How it works
                   </span>
                   
@@ -628,21 +628,21 @@ export default function Home() {
                       <div className="flex items-center justify-center w-8 h-8 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-bold shrink-0">1</div>
                       <div>
                         <h4 className="text-[11px] font-semibold text-neutral-200 mb-1 uppercase tracking-wider">Generate QR</h4>
-                        <p className="text-[10px] text-neutral-500 leading-normal font-light">Place branded QRs on tables or displays.</p>
+                        <p className="text-[10px] text-neutral-400 leading-normal font-light">Place branded QRs on tables or displays.</p>
                       </div>
                     </div>
                     <div id="step-2" className="flex gap-4 sm:flex-col sm:gap-3 opacity-0">
                       <div className="flex items-center justify-center w-8 h-8 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-bold shrink-0">2</div>
                       <div>
                         <h4 className="text-[11px] font-semibold text-neutral-200 mb-1 uppercase tracking-wider">Snap & Send</h4>
-                        <p className="text-[10px] text-neutral-500 leading-normal font-light">Guests scan to capture and upload instantly.</p>
+                        <p className="text-[10px] text-neutral-400 leading-normal font-light">Guests scan to capture and upload instantly.</p>
                       </div>
                     </div>
                     <div id="step-3" className="flex gap-4 sm:flex-col sm:gap-3 opacity-0">
                       <div className="flex items-center justify-center w-8 h-8 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-bold shrink-0">3</div>
                       <div>
                         <h4 className="text-[11px] font-semibold text-neutral-200 mb-1 uppercase tracking-wider">Curation Dashboard</h4>
-                        <p className="text-[10px] text-neutral-500 leading-normal font-light">Moderate, filter blurs, and cast live streams.</p>
+                        <p className="text-[10px] text-neutral-400 leading-normal font-light">Moderate, filter blurs, and cast live streams.</p>
                       </div>
                     </div>
                   </div>
@@ -655,7 +655,7 @@ export default function Home() {
                   <div className="flex items-center justify-between mb-4 border-b border-neutral-800/50 pb-3">
                     <div className="flex items-center gap-2">
                       <div className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />
-                      <span className="text-[9px] font-mono text-neutral-400 tracking-wider">PROJECTOR FEED: ACTIVE</span>
+                      <span className="text-[9px] font-mono text-neutral-300 tracking-wider">PROJECTOR FEED: ACTIVE</span>
                     </div>
                     <div className="text-[9px] font-mono tracking-widest text-cyan-400/80 uppercase">
                       Live Venue Mirror
@@ -671,7 +671,7 @@ export default function Home() {
                       <div className="w-8 h-8 rounded bg-gradient-to-br from-cyan-400 to-blue-600 shrink-0" />
                       <div className="text-left">
                         <div className="text-[10px] font-semibold text-neutral-200">Sarah M. uploaded</div>
-                        <div className="text-[9px] text-neutral-500">🎓 Graduation Ceremony</div>
+                        <div className="text-[9px] text-neutral-400">🎓 Graduation Ceremony</div>
                       </div>
                       <span className="ml-auto text-[8px] font-mono text-cyan-400">Approved</span>
                     </div>
@@ -681,7 +681,7 @@ export default function Home() {
                       <div className="w-8 h-8 rounded bg-gradient-to-br from-purple-500 to-pink-500 shrink-0" />
                       <div className="text-left">
                         <div className="text-[10px] font-semibold text-neutral-200">Alex K. uploaded</div>
-                        <div className="text-[9px] text-neutral-500">🥂 Wedding Toast</div>
+                        <div className="text-[9px] text-neutral-400">🥂 Wedding Toast</div>
                       </div>
                       <span className="ml-auto text-[8px] font-mono text-cyan-400">Approved</span>
                     </div>
@@ -691,14 +691,14 @@ export default function Home() {
                       <div className="w-8 h-8 rounded bg-gradient-to-br from-yellow-400 to-orange-500 shrink-0" />
                       <div className="text-left">
                         <div className="text-[10px] font-semibold text-neutral-200">Admin uploaded</div>
-                        <div className="text-[9px] text-neutral-500">🎤 Main Keynote Stage</div>
+                        <div className="text-[9px] text-neutral-400">🎤 Main Keynote Stage</div>
                       </div>
                       <span className="ml-auto text-[8px] font-mono text-cyan-400">Approved</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="border-t border-neutral-800/50 pt-3 flex items-center justify-between text-[9px] font-mono text-neutral-500">
+                <div className="border-t border-neutral-800/50 pt-3 flex items-center justify-between text-[9px] font-mono text-neutral-400">
                   <span>98 Uploads</span>
                   <span>100% Secure SSL</span>
                 </div>
@@ -725,27 +725,27 @@ export default function Home() {
                       <span className="text-purple-400 font-mono text-xs shrink-0 mt-0.5">01</span>
                       <div>
                         <h5 className="text-[11px] font-semibold text-neutral-200">SOC2 Ready Auditing</h5>
-                        <p className="text-[10px] text-neutral-500 leading-normal font-light">Full traceability and audit logging for every single photo file and dashboard activity.</p>
+                        <p className="text-[10px] text-neutral-400 leading-normal font-light">Full traceability and audit logging for every single photo file and dashboard activity.</p>
                       </div>
                     </li>
                     <li className="flex gap-2 items-start">
                       <span className="text-purple-400 font-mono text-xs shrink-0 mt-0.5">02</span>
                       <div>
                         <h5 className="text-[11px] font-semibold text-neutral-200">Self-Destructing Uploads</h5>
-                        <p className="text-[10px] text-neutral-500 leading-normal font-light">Configure events to auto-expire and completely purge all guest media from servers within 48 hours.</p>
+                        <p className="text-[10px] text-neutral-400 leading-normal font-light">Configure events to auto-expire and completely purge all guest media from servers within 48 hours.</p>
                       </div>
                     </li>
                     <li className="flex gap-2 items-start">
                       <span className="text-purple-400 font-mono text-xs shrink-0 mt-0.5">03</span>
                       <div>
                         <h5 className="text-[11px] font-semibold text-neutral-200">Encrypted Security Tokens</h5>
-                        <p className="text-[10px] text-neutral-500 leading-normal font-light">Prevents unauthorized hotlinking or crawling of private client galleries via secure temporary tokens.</p>
+                        <p className="text-[10px] text-neutral-400 leading-normal font-light">Prevents unauthorized hotlinking or crawling of private client galleries via secure temporary tokens.</p>
                       </div>
                     </li>
                   </ul>
                 </div>
 
-                <div className="border-t border-neutral-800/50 pt-3 flex items-center justify-between text-[9px] font-mono text-neutral-500">
+                <div className="border-t border-neutral-800/50 pt-3 flex items-center justify-between text-[9px] font-mono text-neutral-400">
                   <span>SSL & TLS 1.3 Encryption</span>
                   <span>GDPR Compliant</span>
                 </div>
@@ -761,7 +761,7 @@ export default function Home() {
                   <h2 className="font-sans font-bold text-2xl md:text-3xl lg:text-4xl text-neutral-100 tracking-tight leading-tight mb-4">
                     Tailored solutions for every event.
                   </h2>
-                  <p className="text-neutral-400 text-xs md:text-sm leading-relaxed mb-6 font-sans font-light">
+                  <p className="text-neutral-300 text-xs md:text-sm leading-relaxed mb-6 font-sans font-light">
                     Momenta bridges the gap between organizers and attendees, whether it's academic graduations, client weddings, or high-security corporate forums.
                   </p>
 
@@ -772,7 +772,7 @@ export default function Home() {
                       className={`text-xs font-mono font-semibold px-4 py-2 rounded-lg transition-all shrink-0 ${
                         activeUseCase === "schools"
                           ? "bg-purple-500/20 border border-purple-500/40 text-purple-300"
-                          : "text-neutral-500 hover:text-neutral-300"
+                          : "text-neutral-400 hover:text-neutral-300"
                       }`}
                     >
                       Schools & Universities
@@ -782,7 +782,7 @@ export default function Home() {
                       className={`text-xs font-mono font-semibold px-4 py-2 rounded-lg transition-all shrink-0 ${
                         activeUseCase === "planners"
                           ? "bg-purple-500/20 border border-purple-500/40 text-purple-300"
-                          : "text-neutral-500 hover:text-neutral-300"
+                          : "text-neutral-400 hover:text-neutral-300"
                       }`}
                     >
                       Event Planners
@@ -792,7 +792,7 @@ export default function Home() {
                       className={`text-xs font-mono font-semibold px-4 py-2 rounded-lg transition-all shrink-0 ${
                         activeUseCase === "corporate"
                           ? "bg-purple-500/20 border border-purple-500/40 text-purple-300"
-                          : "text-neutral-500 hover:text-neutral-300"
+                          : "text-neutral-400 hover:text-neutral-300"
                       }`}
                     >
                       Corporate Conferences
@@ -804,7 +804,7 @@ export default function Home() {
                     {activeUseCase === "schools" && (
                       <div className="animate-[fadeIn_0.4s_ease-out]">
                         <h4 className="text-xs font-semibold text-neutral-200 mb-2 font-mono text-purple-400">✓ Safe, Private Academic Albums</h4>
-                        <p className="text-[11px] md:text-xs text-neutral-400 leading-relaxed font-sans font-light">
+                        <p className="text-[11px] md:text-xs text-neutral-300 leading-relaxed font-sans font-light">
                           GDPR & FERPA compliant photo management. Keep graduation galleries secure, verify student uploading credentials, filter out sensitive documents, and distribute graduation ceremony photos to students safely.
                         </p>
                       </div>
@@ -812,7 +812,7 @@ export default function Home() {
                     {activeUseCase === "planners" && (
                       <div className="animate-[fadeIn_0.4s_ease-out]">
                         <h4 className="text-xs font-semibold text-neutral-200 mb-2 font-mono text-purple-400">✓ High-Res White-Label Galleries</h4>
-                        <p className="text-[11px] md:text-xs text-neutral-400 leading-relaxed font-sans font-light">
+                        <p className="text-[11px] md:text-xs text-neutral-300 leading-relaxed font-sans font-light">
                           Add custom wedding or festival branding, export high-resolution original RAW files, offer slide casting, and sell customized albums directly to organizers or guests.
                         </p>
                       </div>
@@ -820,7 +820,7 @@ export default function Home() {
                     {activeUseCase === "corporate" && (
                       <div className="animate-[fadeIn_0.4s_ease-out]">
                         <h4 className="text-xs font-semibold text-neutral-200 mb-2 font-mono text-purple-400">✓ Secure Corporate Network Integration</h4>
-                        <p className="text-[11px] md:text-xs text-neutral-400 leading-relaxed font-sans font-light">
+                        <p className="text-[11px] md:text-xs text-neutral-300 leading-relaxed font-sans font-light">
                           Enforce domain authentication, add corporate logo overlays and sponsor watermarks to attendee-uploaded photos, block non-compliant content, and track dashboard interaction metrics.
                         </p>
                       </div>
@@ -845,7 +845,7 @@ export default function Home() {
                   <h2 className="font-sans font-bold text-2xl md:text-3xl lg:text-4xl text-neutral-100 tracking-tight leading-tight mb-4">
                     Deliver beautiful, curated event galleries.
                   </h2>
-                  <p className="text-neutral-400 text-xs md:text-sm leading-relaxed mb-6 font-sans font-light">
+                  <p className="text-neutral-300 text-xs md:text-sm leading-relaxed mb-6 font-sans font-light">
                     Organize, brand, and distribute collective event galleries instantly. Join our waitlist to bring Momenta to your next wedding, graduation, conference, or organization event.
                   </p>
                 </div>
@@ -900,7 +900,7 @@ export default function Home() {
                         <span>Do guests need to download an app?</span>
                         <span className="text-cyan-400 transition-transform duration-300 group-open:rotate-45">+</span>
                       </summary>
-                      <p className="text-[10px] text-neutral-500 leading-relaxed mt-2 pl-1 font-light">
+                      <p className="text-[10px] text-neutral-400 leading-relaxed mt-2 pl-1 font-light">
                         No. Attendees simply scan the QR code to open their phone's native browser app and upload photos instantly.
                       </p>
                     </details>
@@ -910,7 +910,7 @@ export default function Home() {
                         <span>Who owns the event photos?</span>
                         <span className="text-cyan-400 transition-transform duration-300 group-open:rotate-45">+</span>
                       </summary>
-                      <p className="text-[10px] text-neutral-500 leading-relaxed mt-2 pl-1 font-light">
+                      <p className="text-[10px] text-neutral-400 leading-relaxed mt-2 pl-1 font-light">
                         You do. As the event host, you have full ownership, moderation rights, and high-resolution access to all content.
                       </p>
                     </details>
@@ -920,7 +920,7 @@ export default function Home() {
                         <span>How is moderation enforced?</span>
                         <span className="text-cyan-400 transition-transform duration-300 group-open:rotate-45">+</span>
                       </summary>
-                      <p className="text-[10px] text-neutral-500 leading-relaxed mt-2 pl-1 font-light">
+                      <p className="text-[10px] text-neutral-400 leading-relaxed mt-2 pl-1 font-light">
                         Our dashboard offers manual and automated content screening. No photo is displayed on live screens or shared without admin approval.
                       </p>
                     </details>
@@ -930,14 +930,14 @@ export default function Home() {
                         <span>Is there support for offline?</span>
                         <span className="text-cyan-400 transition-transform duration-300 group-open:rotate-45">+</span>
                       </summary>
-                      <p className="text-[10px] text-neutral-500 leading-relaxed mt-2 pl-1 font-light">
+                      <p className="text-[10px] text-neutral-400 leading-relaxed mt-2 pl-1 font-light">
                         Yes. Photos captured offline are queued securely in the browser's cache and uploaded automatically once cellular service is restored.
                       </p>
                     </details>
                   </div>
                 </div>
 
-                <div className="border-t border-neutral-800/50 pt-3 mt-4 flex items-center justify-between text-[9px] font-mono text-neutral-500">
+                <div className="border-t border-neutral-800/50 pt-3 mt-4 flex items-center justify-between text-[9px] font-mono text-neutral-400">
                   <span>Help Desk Support</span>
                   <span>24/7 Monitoring</span>
                 </div>

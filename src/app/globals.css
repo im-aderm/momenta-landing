@@ -15,8 +15,8 @@
   --accent-orchid-glow: rgba(59, 30, 84, 0.4);
   
   --text-white-90: rgba(255, 255, 255, 0.97);
-  --text-white-60: rgba(255, 255, 255, 0.80);
-  --text-white-30: rgba(255, 255, 255, 0.55);
+  --text-white-60: rgba(255, 255, 255, 0.90);
+  --text-white-30: rgba(255, 255, 255, 0.70);
   
   --font-serif: var(--font-serif-family), Georgia, serif;
   --font-sans: var(--font-sans-family), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
