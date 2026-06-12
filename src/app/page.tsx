@@ -423,64 +423,77 @@ export default function Home() {
           {/* Scrollable Floating HTML Typography Overlays (z-index 10) */}
           <div className="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-hidden">
           
-          {/* SECTION 1: HERO — Full-bleed cinematic, no card box */}
+          {/* SECTION 1: HERO — Full-bleed cinematic, high-end editorial tech */}
           <section className="absolute inset-0 w-full h-full flex flex-col items-center justify-center px-6 text-center">
-            <div id="section-text-1" className="pointer-events-auto flex flex-col items-center gap-5 max-w-4xl">
+            <div id="section-text-1" className="pointer-events-auto flex flex-col items-center gap-8 max-w-5xl">
 
-              {/* Eyebrow pill */}
-              <div className="inline-flex items-center gap-2 border border-purple-500/30 bg-purple-950/20 backdrop-blur-md px-4 py-1.5 rounded-full">
-                <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse" />
-                <span className="text-[10px] font-mono tracking-[0.3em] text-purple-300 uppercase">Enterprise Guest Photo Platform</span>
+              {/* Cinematic Eyebrow */}
+              <div className="flex flex-col items-center gap-3">
+                <div className="h-px w-12 bg-gradient-to-r from-transparent via-cyan-400 to-transparent" />
+                <span className="text-[10px] font-mono tracking-[0.5em] text-cyan-400 uppercase opacity-80">
+                  Collective Memory Infrastructure
+                </span>
               </div>
 
-              {/* Main headline */}
-              <h1 className="font-serif text-6xl md:text-8xl lg:text-9xl text-white tracking-tight leading-[0.9] drop-shadow-2xl">
-                Mo​men​ta
-              </h1>
-
-              {/* Gradient subheading */}
-              <p className="text-xl md:text-3xl font-light font-sans bg-gradient-to-r from-cyan-300 via-purple-300 to-cyan-400 bg-clip-text text-transparent drop-shadow-lg">
-                Collect every perspective. Control the gallery.
-              </p>
-
-              {/* Divider */}
-              <div className="h-px w-32 bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-60" />
-
-              {/* Body copy */}
-              <p className="text-neutral-300 text-sm md:text-base leading-relaxed font-sans max-w-xl font-light drop-shadow">
-                Designed for photographers, event planners, universities, and schools.
-                Attendees share photos instantly — just scan a QR code.
-              </p>
-
-              {/* Stat pills row */}
-              <div className="flex flex-wrap items-center justify-center gap-3 mt-1">
-                {[
-                  { val: "Zero", label: "App Downloads" },
-                  { val: "100%", label: "Organizer Control" },
-                  { val: "Real-time", label: "Live Gallery Cast" },
-                ].map(({ val, label }) => (
-                  <div key={label} className="flex items-center gap-2 border border-white/10 bg-white/5 backdrop-blur-md px-4 py-2 rounded-full">
-                    <span className="text-xs font-bold text-white font-mono">{val}</span>
-                    <span className="text-[10px] text-neutral-400 font-sans">{label}</span>
-                  </div>
-                ))}
+              {/* Main Headline with Split Aesthetic */}
+              <div className="relative group cursor-default">
+                <h1 className="font-serif text-7xl md:text-9xl lg:text-[12rem] text-white tracking-tighter leading-[0.8] drop-shadow-2xl transition-transform duration-700 group-hover:scale-[1.02]">
+                  Momenta
+                </h1>
+                {/* Decorative underline */}
+                <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-gradient-to-r from-transparent via-purple-500 to-transparent transition-all duration-1000 group-hover:w-full opacity-50" />
               </div>
 
-              {/* CTA row */}
-              <div className="flex flex-col sm:flex-row gap-3 mt-2">
-                <a
-                  href="#section-4"
-                  className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white font-semibold text-xs tracking-wider px-7 py-3.5 rounded-full transition-all duration-300 shadow-lg shadow-purple-500/20 hover:shadow-purple-500/40 hover:-translate-y-0.5"
-                >
-                  Join the Waitlist
-                  <span className="text-base leading-none">→</span>
-                </a>
-                <a
-                  href="#section-2"
-                  className="inline-flex items-center gap-2 border border-white/15 bg-white/5 backdrop-blur-md hover:bg-white/10 text-white/80 hover:text-white font-medium text-xs tracking-wider px-7 py-3.5 rounded-full transition-all duration-300"
-                >
-                  See How It Works
-                </a>
+              {/* High-fidelity subtitle */}
+              <div className="flex flex-col items-center gap-4 max-w-2xl">
+                <p className="text-lg md:text-2xl font-light font-sans text-neutral-200 tracking-wide leading-relaxed">
+                  Every perspective. One story. 
+                  <span className="block mt-1 bg-gradient-to-r from-cyan-300 to-purple-400 bg-clip-text text-transparent font-medium">
+                    Securely collected. Intelligently curated.
+                  </span>
+                </p>
+                <div className="h-12 w-px bg-gradient-to-b from-purple-500/50 to-transparent" />
+              </div>
+
+              {/* Intuitive Action Zone */}
+              <div className="flex flex-col items-center gap-6 mt-4">
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <a
+                    href="#section-4"
+                    className="group relative inline-flex items-center justify-center px-10 py-4 font-bold text-white transition-all duration-300"
+                    onClick={() => playClickSfx()}
+                  >
+                    <span className="absolute inset-0 w-full h-full rounded-full bg-gradient-to-br from-purple-600 to-cyan-500 blur-md opacity-40 group-hover:opacity-70 transition-opacity"></span>
+                    <span className="absolute inset-0 w-full h-full rounded-full bg-gradient-to-br from-purple-600 to-cyan-500"></span>
+                    <span className="relative flex items-center gap-2 text-xs tracking-widest uppercase">
+                      Join the Waitlist
+                      <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                    </span>
+                  </a>
+                  
+                  <a
+                    href="#section-2"
+                    className="inline-flex items-center justify-center gap-3 border border-white/10 bg-white/5 backdrop-blur-xl hover:bg-white/10 text-white/70 hover:text-white font-medium text-xs tracking-widest uppercase px-10 py-4 rounded-full transition-all duration-300"
+                    onClick={() => playClickSfx()}
+                  >
+                    Experience
+                  </a>
+                </div>
+
+                {/* Trust Signals */}
+                <p className="text-[10px] font-mono text-neutral-500 tracking-[0.2em] uppercase">
+                  Zero Downloads • SOC2 Compliance • Real-time Sync
+                </p>
+              </div>
+
+              {/* Scroll Prompt */}
+              <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-40 hover:opacity-100 transition-opacity duration-500">
+                <span className="text-[9px] font-mono tracking-[0.4em] uppercase text-neutral-400">Scroll to Explore</span>
+                <div className="w-[1px] h-12 bg-gradient-to-b from-cyan-400/50 to-transparent relative overflow-hidden">
+                  <div className="absolute top-0 left-0 w-full h-full bg-white animate-[scrollLine_2s_infinite]" />
+                </div>
               </div>
 
             </div>

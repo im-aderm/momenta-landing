@@ -2040,6 +2040,11 @@ p {
 }
 
 /* Scroll & Transition Animations for Interactive Sections */
+@keyframes scrollLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
 @keyframes slideUp {
   0% {
     transform: translateY(120%);
