@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Momenta — Collective Memory Infrastructure</title>
+  <meta name="description" content="Momenta is a pioneering platform for collective memory infrastructure. Every guest. Every angle. One story. Engineered with biometric security and intelligent curation.">
+  
+  <!-- Fonts: Playfair Display (Serif) & Inter (Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Preloader Screen -->
+  <div class="preloader" id="preloader" aria-hidden="false">
+    <div class="preloader-content">
+      <div class="logo-text">M O M E N T A</div>
+      <div class="preloader-bar-container">
+        <div class="preloader-bar" id="preloader-bar"></div>
+      </div>
+      <div class="preloader-status" id="preloader-status">INITIALIZING COGNITIVE CORE...</div>
+      <div class="preloader-percent" id="preloader-percent">0%</div>
+    </div>
+  </div>
+
+  <!-- Global Sound Toggle / Micro-Interaction Indicator -->
+  <div class="audio-toggle" id="audio-toggle" title="Toggle Ambience">
+    <span class="audio-line"></span>
+    <span class="audio-line"></span>
+    <span class="audio-line"></span>
+    <span class="audio-line"></span>
+  </div>
+
+  <!-- Apple-Style Ultra-Minimal Navigation Bar -->
+  <nav class="glass-nav" id="main-nav">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" id="nav-logo-momenta">Momenta</a>
+      
+      <div class="nav-links">
+        <a href="#overview" class="nav-link" id="link-overview">Overview</a>
+        <a href="#prism" class="nav-link" id="link-prism">The Prism</a>
+        <a href="#privacy" class="nav-link" id="link-privacy">Privacy Governance</a>
+        <a href="#pricing" class="nav-link" id="link-pricing">Pricing Tiers</a>
+      </div>
+      
+      <div class="nav-cta">
+        <a href="#create" class="btn btn-nav" id="btn-create-nav">Create Memory Board</a>
+      </div>
+      
+      <!-- Mobile Menu Button -->
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Dropdown Menu -->
+  <div class="mobile-nav-menu" id="mobile-nav-menu">
+    <a href="#overview" class="mobile-nav-link" id="mob-link-overview">Overview</a>
+    <a href="#prism" class="mobile-nav-link" id="mob-link-prism">The Prism</a>
+    <a href="#privacy" class="mobile-nav-link" id="mob-link-privacy">Privacy Governance</a>
+    <a href="#pricing" class="mobile-nav-link" id="mob-link-pricing">Pricing Tiers</a>
+    <div class="mobile-nav-cta">
+      <a href="#create" class="btn btn-nav" id="mob-btn-create">Create Memory Board</a>
+    </div>
+  </div>
+
+  <!-- Scroll Container for Sticky Canvas & Scrollytelling Sections -->
+  <main class="scroll-container" id="scroll-wrapper">
+    
+    <!-- Canvas Container (Fixed/Sticky Background) -->
+    <div class="canvas-viewport">
+      <canvas id="hero-canvas"></canvas>
+      
+      <!-- Radial Gradients & Atmospheric Lighting (creates the deep void blends) -->
+      <div class="atmosphere-overlay"></div>
+      <div class="radial-glow-cyan"></div>
+      <div class="radial-glow-orchid"></div>
+      
+      <!-- Technical Vector Crosshairs and Grid lines -->
+      <div class="tech-grid"></div>
+      <div class="tech-crosshair"></div>
+      
+      <!-- Telemetry HUD Overlay -->
+      <div class="hud-telemetry" id="hud-telemetry">
+        <div class="hud-box hud-top-left">
+          <div class="hud-label">COGNITIVE CORE SYSTEM</div>
+          <div class="hud-value" id="hud-module-state">STATE: ASSEMBLED_LOCK</div>
+          <div class="hud-subvalue" id="hud-module-desc">MONOLITHIC REFRACTION ENGAGED</div>
+        </div>
+        
+        <div class="hud-box hud-top-right">
+          <div class="hud-label">CAPTURE TELEMETRY</div>
+          <div class="hud-value" id="hud-frame-count">FRAME: 001 / 300</div>
+          <div class="hud-subvalue" id="hud-depth-percent">DEPTH: 0.00%</div>
+        </div>
+        
+        <div class="hud-box hud-bottom-left">
+          <div class="hud-label">SYSTEM LOGS</div>
+          <div class="hud-terminal" id="hud-terminal">
+            <div>[INIT] MOMENTA CORE LOADED</div>
+            <div>[LOG] SECURITY HANDSHAKE SECURE</div>
+            <div>[LOG] BUFFER STATE: CACHED</div>
+            <div>[STATUS] READY TO SCROLL</div>
+          </div>
+        </div>
+        
+        <div class="hud-box hud-bottom-right">
+          <div class="hud-label">PERFORMANCE NODES</div>
+          <div class="hud-value-grid">
+            <div>
+              <span class="hud-sublabel">INGEST RATE</span>
+              <span class="hud-metric" id="hud-metric-ingest">4.8 GB/s</span>
+            </div>
+            <div>
+              <span class="hud-sublabel">LATENCY</span>
+              <span class="hud-metric" id="hud-metric-latency">14.0ms</span>
+            </div>
+            <div>
+              <span class="hud-sublabel">RAM USAGE</span>
+              <span class="hud-metric" id="hud-metric-ram">16.4 MB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Ambient Interactive Micro-Telemetry HUD line -->
+      <div class="hud-scroll-bar">
+        <div class="hud-scroll-progress" id="hud-scroll-progress-bar"></div>
+      </div>
+
+      <!-- Scroll Down Indicator -->
+      <div class="scroll-indicator" id="scroll-indicator">
+        <span class="scroll-text">SCROLL TO DISASSEMBLE</span>
+        <div class="scroll-line">
+          <span class="scroll-dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrollytelling Copy Content Overlay -->
+    <div class="content-overlay">
+      
+      <!-- HERO / INTRO Section (0% - 15%) -->
+      <section class="story-section" id="section-hero" data-start="0.0" data-end="0.15">
+        <div class="section-content text-center">
+          <div class="editorial-meta">THE PRISM IN ABSOLUTE FORM</div>
+          <h1 class="hero-title">Momenta</h1>
+          <p class="hero-subtitle">Every guest. Every angle. One story.</p>
+          <div class="divider-line"></div>
+          <p class="hero-supporting">
+            Collective memory infrastructure for human gatherings, re‑engineered for a world that never stops.
+          </p>
+        </div>
+      </section>
+      
+      <!-- ENGINEERING REVEAL Section (15% - 40%) -->
+      <section class="story-section" id="section-engineering" data-start="0.15" data-end="0.40">
+        <div class="section-content text-left">
+          <div class="telemetry-badge"><span class="badge-dot"></span> CLIENT-SIDE PROCESSING</div>
+          <h2 class="section-title serif">Precision-engineered for perspective.</h2>
+          <p class="section-body">
+            Momenta utilizes client-side canvas optimization workers that compress images locally in background threads. This bypasses local 3G/4G/5G cell tower bottlenecks entirely, maintaining lossless metadata structures and high visual fidelity under challenging physical environments.
+          </p>
+          <div class="telemetry-metric-row">
+            <div class="metric-col">
+              <span class="metric-num">92%</span>
+              <span class="metric-desc">Bandwidth Reduction</span>
+            </div>
+            <div class="metric-col">
+              <span class="metric-num">&lt; 2ms</span>
+              <span class="metric-desc">Local Comp. Latency</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- PRIVACY GOVERNANCE Section (40% - 65%) -->
+      <section class="story-section" id="section-privacy" data-start="0.40" data-end="0.65">
+        <div class="section-content text-right">
+          <div class="telemetry-badge"><span class="badge-dot secure"></span> ZERO-TRUST TELEMETRY</div>
+          <h2 class="section-title serif">Biometric infrastructure, redefined.</h2>
+          
+          <ul class="governance-list">
+            <li class="gov-item">
+              <div class="gov-meta">01 / RAM GATEWAY</div>
+              <h3 class="gov-heading">Ephemeral Storage Gate</h3>
+              <p class="gov-desc">Validation profiles are held strictly in volatile RAM, never writing biometric signatures to non-volatile disk arrays.</p>
+            </li>
+            <li class="gov-item">
+              <div class="gov-meta">02 / EVENT LOOP</div>
+              <h3 class="gov-heading">Database TTL Loops</h3>
+              <p class="gov-desc">Automated system daemons permanently wipe validation tables within 300 seconds of event termination.</p>
+            </li>
+            <li class="gov-item">
+              <div class="gov-meta">03 / ISOLATION</div>
+              <h3 class="gov-heading">Isolated Tenant Partitions</h3>
+              <p class="gov-desc">Hardware-level tenant separation guarantees cross-event profile tracking is architecturally impossible.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+      
+      <!-- THE SYNTHESIS & CURATION Section (65% - 85%) -->
+      <section class="story-section" id="section-synthesis" data-start="0.65" data-end="0.85">
+        <div class="section-content text-left">
+          <div class="telemetry-badge"><span class="badge-dot processing"></span> STOCHASTIC AUTO-FILTER</div>
+          <h2 class="section-title serif">Intelligent Curation Tier.</h2>
+          <p class="section-body">
+            Our automated ingestion-tier filters analyze and clean the archive in real-time. Blurry placeholders, duplicate photos, and accidental dark pockets are gracefully dissolved into fine pixel dust via alpha-mask clipping channels, leaving a pristine, high-fashion digital monument without manual effort.
+          </p>
+          <div class="tech-spec-box">
+            <div class="spec-header">PIXEL DISSOLVE PIPELINE</div>
+            <div class="spec-lines">
+              <span class="spec-line">ALPHA_MASK: ENABLED</span>
+              <span class="spec-line">CLIP_CHANNEL: SIGMA_THRESHOLD_0.85</span>
+              <span class="spec-line">DISSOLVE_RATE: VARIABLE_SCROLL</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- REASSEMBLY & CTA Section (85% - 100%) -->
+      <section class="story-section" id="section-cta" data-start="0.85" data-end="1.0">
+        <div class="section-content text-center">
+          <div class="editorial-meta">THE MONOLITH COALESCED</div>
+          <h2 class="cta-title serif">Hear everything. Feel nothing else. Relive it all.</h2>
+          <p class="cta-subtitle">
+            Momenta. Designed for focus, crafted for comfort, built for legacy.
+          </p>
+          
+          <div class="cta-group">
+            <a href="#create" class="btn btn-primary btn-glow" id="btn-create-cta">Create Your Memory Board</a>
+            <a href="#pricing" class="btn-text-link" id="btn-pricing-cta">See pricing models <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Interactive Footer (Apple style, fades in at the very end of the scroll container) -->
+  <footer class="glass-footer" id="main-footer">
+    <div class="footer-container">
+      <div class="footer-col brand">
+        <span class="footer-logo">Momenta</span>
+        <p class="footer-tagline">Collective memory infrastructure for human gatherings.</p>
+      </div>
+      <div class="footer-col links">
+        <span class="col-title">Platform</span>
+        <a href="#overview">Overview</a>
+        <a href="#prism">The Prism Engine</a>
+        <a href="#curation">Curation Engine</a>
+      </div>
+      <div class="footer-col links">
+        <span class="col-title">Governance</span>
+        <a href="#privacy">Security Architecture</a>
+        <a href="#privacy">RAM Gateway Specs</a>
+        <a href="#compliance">SOC2 Compliance</a>
+      </div>
+      <div class="footer-col links">
+        <span class="col-title">Enterprise</span>
+        <a href="#pricing">Pricing Models</a>
+        <a href="#contact">Request Demo</a>
+        <a href="#status">Node Status</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Momenta Technologies, Inc. All rights reserved. Crafted for legacy.</p>
+      <div class="footer-bottom-links">
+        <a href="#terms">Terms of Service</a>
+        <a href="#privacy-policy">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
