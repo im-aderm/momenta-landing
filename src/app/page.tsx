@@ -243,6 +243,11 @@ export default function Home() {
     });
     s2Tl.fromTo("#section-2-left", { autoAlpha: 0, x: -100 }, { autoAlpha: 1, x: 0, duration: 0.4 }, 0)
         .fromTo("#section-2-right", { autoAlpha: 0, x: 100, scale: 0.9 }, { autoAlpha: 1, x: 0, scale: 0.95, duration: 0.4 }, 0.05)
+        .fromTo("#step-1", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 0.2)
+        .to("#step-line-progress", { width: "50%", duration: 0.3 }, 0.3)
+        .fromTo("#step-2", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 0.4)
+        .to("#step-line-progress", { width: "100%", duration: 0.3 }, 0.5)
+        .fromTo("#step-3", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 0.6)
         .to(["#section-2-left", "#section-2-right"], { autoAlpha: 0, y: -80, duration: 0.4, delay: 0.2 });
 
     // Section 3 Fade In & Out
@@ -593,30 +598,36 @@ export default function Home() {
                 </div>
 
                 {/* 3-Step Flow */}
-                <div className="border-t border-neutral-800/80 pt-6 mt-auto">
-                  <span className="text-[10px] text-neutral-500 uppercase tracking-widest font-semibold font-mono block mb-4">
+                <div className="border-t border-neutral-800/80 pt-6 mt-auto relative">
+                  <span className="text-[10px] text-neutral-500 uppercase tracking-widest font-semibold font-mono block mb-6">
                     How it works
                   </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div className="flex gap-3 sm:flex-col sm:gap-2">
-                      <div className="flex items-center justify-center w-6 h-6 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-bold shrink-0">1</div>
+                  
+                  {/* Connecting Line Container (Desktop) */}
+                  <div className="hidden sm:block absolute top-[74px] left-[5%] right-[5%] h-px bg-neutral-800 z-0">
+                    <div id="step-line-progress" className="h-full w-0 bg-gradient-to-r from-cyan-500 to-purple-500 shadow-[0_0_8px_rgba(6,182,212,0.5)]" />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 relative z-10">
+                    <div id="step-1" className="flex gap-4 sm:flex-col sm:gap-3 opacity-0">
+                      <div className="flex items-center justify-center w-8 h-8 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-bold shrink-0">1</div>
                       <div>
-                        <h4 className="text-[11px] font-semibold text-neutral-200 mb-1">Generate QR</h4>
-                        <p className="text-[10px] text-neutral-500 leading-normal">Place branded QRs on tables or displays.</p>
+                        <h4 className="text-[11px] font-semibold text-neutral-200 mb-1 uppercase tracking-wider">Generate QR</h4>
+                        <p className="text-[10px] text-neutral-500 leading-normal font-light">Place branded QRs on tables or displays.</p>
                       </div>
                     </div>
-                    <div className="flex gap-3 sm:flex-col sm:gap-2">
-                      <div className="flex items-center justify-center w-6 h-6 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-bold shrink-0">2</div>
+                    <div id="step-2" className="flex gap-4 sm:flex-col sm:gap-3 opacity-0">
+                      <div className="flex items-center justify-center w-8 h-8 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-bold shrink-0">2</div>
                       <div>
-                        <h4 className="text-[11px] font-semibold text-neutral-200 mb-1">Snap & Send</h4>
-                        <p className="text-[10px] text-neutral-500 leading-normal">Guests scan to capture and upload instantly.</p>
+                        <h4 className="text-[11px] font-semibold text-neutral-200 mb-1 uppercase tracking-wider">Snap & Send</h4>
+                        <p className="text-[10px] text-neutral-500 leading-normal font-light">Guests scan to capture and upload instantly.</p>
                       </div>
                     </div>
-                    <div className="flex gap-3 sm:flex-col sm:gap-2">
-                      <div className="flex items-center justify-center w-6 h-6 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-bold shrink-0">3</div>
+                    <div id="step-3" className="flex gap-4 sm:flex-col sm:gap-3 opacity-0">
+                      <div className="flex items-center justify-center w-8 h-8 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-bold shrink-0">3</div>
                       <div>
-                        <h4 className="text-[11px] font-semibold text-neutral-200 mb-1">Curation Dashboard</h4>
-                        <p className="text-[10px] text-neutral-500 leading-normal">Moderate, filter blurs, and cast live streams.</p>
+                        <h4 className="text-[11px] font-semibold text-neutral-200 mb-1 uppercase tracking-wider">Curation Dashboard</h4>
+                        <p className="text-[10px] text-neutral-500 leading-normal font-light">Moderate, filter blurs, and cast live streams.</p>
                       </div>
                     </div>
                   </div>
