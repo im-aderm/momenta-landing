@@ -244,9 +244,7 @@ export default function Home() {
     s2Tl.fromTo("#section-2-left", { autoAlpha: 0, x: -100 }, { autoAlpha: 1, x: 0, duration: 0.4 }, 0)
         .fromTo("#section-2-right", { autoAlpha: 0, x: 100, scale: 0.9 }, { autoAlpha: 1, x: 0, scale: 0.95, duration: 0.4 }, 0.05)
         .fromTo("#step-1", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 0.2)
-        .to("#step-line-progress", { width: "50%", duration: 0.3 }, 0.3)
         .fromTo("#step-2", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 0.4)
-        .to("#step-line-progress", { width: "100%", duration: 0.3 }, 0.5)
         .fromTo("#step-3", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 0.6)
         .to(["#section-2-left", "#section-2-right"], { autoAlpha: 0, y: -80, duration: 0.4, delay: 0.2 });
 
@@ -603,11 +601,6 @@ export default function Home() {
                     How it works
                   </span>
                   
-                  {/* Connecting Line Container (Desktop) */}
-                  <div className="hidden sm:block absolute top-[74px] left-[5%] right-[5%] h-px bg-neutral-800 z-0">
-                    <div id="step-line-progress" className="h-full w-0 bg-gradient-to-r from-cyan-500 to-purple-500 shadow-[0_0_8px_rgba(6,182,212,0.5)]" />
-                  </div>
-
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 relative z-10">
                     <div id="step-1" className="flex gap-4 sm:flex-col sm:gap-3 opacity-0">
                       <div className="flex items-center justify-center w-8 h-8 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-bold shrink-0">1</div>
