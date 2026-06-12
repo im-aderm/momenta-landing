@@ -561,7 +561,7 @@ export default function Home() {
             onLoaded={() => {
               setTimeout(() => {
                 setPreloaderFinished(true);
-              }, 600);
+              }, 300);
             }}
           />
 

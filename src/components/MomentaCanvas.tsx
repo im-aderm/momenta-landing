@@ -41,18 +41,27 @@ export default function MomentaCanvas({
     scrollProgressRef.current = scrollProgress;
   }, [scrollProgress]);
 
-  // Preload all 300 images
+  // Preload all 300 images with priority for first 60 frames
   useEffect(() => {
     let loadedCount = 0;
+    let essentialLoadedCount = 0;
+    const ESSENTIAL_FRAMES = 60; // Enough for hero and first interaction
     const images: HTMLImageElement[] = [];
 
-    const handleLoadOrError = () => {
+    const handleLoadOrError = (isEssential: boolean) => {
       loadedCount++;
-      const percent = Math.round((loadedCount / TOTAL_FRAMES) * 100);
+      if (isEssential) essentialLoadedCount++;
+
+      // We normalize progress to the "Essential" count for the preloader UI
+      // This ensures the bar reaches 100% when the site is actually ready to show
+      const visualPercent = Math.min(100, Math.round((essentialLoadedCount / ESSENTIAL_FRAMES) * 100));
+      
       if (onProgress) {
-        onProgress(percent);
+        onProgress(visualPercent);
       }
-      if (loadedCount === TOTAL_FRAMES) {
+
+      // We signal "Loaded" once essential frames are ready (first 60)
+      if (essentialLoadedCount === ESSENTIAL_FRAMES) {
         if (onLoaded) {
           onLoaded();
         }
@@ -62,9 +71,11 @@ export default function MomentaCanvas({
     for (let i = 1; i <= TOTAL_FRAMES; i++) {
       const img = new Image();
       const frameNum = String(i).padStart(3, "0");
+      const isEssential = i <= ESSENTIAL_FRAMES;
+      
       img.src = `/hero-video-frames/frame-${frameNum}.jpg`;
-      img.onload = handleLoadOrError;
-      img.onerror = handleLoadOrError;
+      img.onload = () => handleLoadOrError(isEssential);
+      img.onerror = () => handleLoadOrError(isEssential);
       images.push(img);
     }
 
