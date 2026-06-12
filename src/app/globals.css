@@ -9,10 +9,13 @@
   --bg-primary: #050505;
   --bg-secondary: #0E1C36;
   --bg-dark-purple: #050615;
-  --accent-orchid: #3B1E54;
+  --accent-orchid: #8B2CFF;
   --accent-cyan: #00D6FF;
+  --accent-amber: #FFB347;
+  --accent-emerald: #00FF87;
+  --accent-rose: #FF007F;
   --accent-cyan-glow: rgba(0, 214, 255, 0.3);
-  --accent-orchid-glow: rgba(59, 30, 84, 0.4);
+  --accent-orchid-glow: rgba(139, 44, 255, 0.4);
   
   --text-white-90: rgba(255, 255, 255, 0.97);
   --text-white-60: rgba(255, 255, 255, 0.90);
@@ -565,9 +568,54 @@ p {
   width: 100%;
   height: 100%;
   background: 
-    radial-gradient(ellipse 90% 80% at 50% 50%, rgba(10, 5, 30, 0.3) 0%, rgba(5, 5, 15, 0.65) 55%, rgba(5, 5, 5, 0.97) 100%);
+    radial-gradient(ellipse 90% 80% at 50% 50%, rgba(10, 5, 30, 0.2) 0%, rgba(5, 5, 15, 0.4) 55%, rgba(5, 5, 5, 0.8) 100%);
   pointer-events: none;
   z-index: 2;
+}
+
+/* Vibrant Amber glow — Golden Hour / Warmth */
+.radial-glow-amber {
+  position: absolute;
+  top: 30%;
+  left: 80%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(255, 179, 71, 0.08) 0%, rgba(255, 140, 0, 0.03) 40%, rgba(0,0,0,0) 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+  animation: floatLight3 25s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+}
+
+/* Fresh Emerald glow — Nature / Vitality */
+.radial-glow-emerald {
+  position: absolute;
+  top: 80%;
+  left: 30%;
+  width: 70vw;
+  height: 70vw;
+  background: radial-gradient(circle, rgba(0, 255, 135, 0.06) 0%, rgba(0, 200, 100, 0.02) 45%, rgba(0,0,0,0) 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+  animation: floatLight 20s ease-in-out infinite alternate-reverse;
+  mix-blend-mode: screen;
+}
+
+/* Passionate Rose glow — Emotion / High-Fashion */
+.radial-glow-rose {
+  position: absolute;
+  top: 20%;
+  left: 20%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(255, 0, 127, 0.07) 0%, rgba(200, 0, 100, 0.03) 40%, rgba(0,0,0,0) 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+  animation: floatLight2 15s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
 }
 
 /* Vivid cyan glow — bottom-left ambient */

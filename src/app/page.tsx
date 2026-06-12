@@ -487,6 +487,9 @@ export default function Home() {
           <div className="atmosphere-overlay" />
           <div className="radial-glow-cyan" />
           <div className="radial-glow-orchid" />
+          <div className="radial-glow-amber" />
+          <div className="radial-glow-emerald" />
+          <div className="radial-glow-rose" />
           <div className="radial-glow-warm" />
           <div className="radial-glow-purple" />
 
@@ -668,32 +671,32 @@ export default function Home() {
                     
                     {/* Photo row 1 */}
                     <div className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl p-2 animate-[slideUp_8s_linear_infinite]">
-                      <div className="w-8 h-8 rounded bg-gradient-to-br from-cyan-400 to-blue-600 shrink-0" />
+                      <div className="w-8 h-8 rounded bg-gradient-to-br from-amber-400 to-orange-600 shrink-0" />
                       <div className="text-left">
-                        <div className="text-[10px] font-semibold text-neutral-200">Sarah M. uploaded</div>
-                        <div className="text-[9px] text-neutral-400">🎓 Graduation Ceremony</div>
+                        <div className="text-[10px] font-semibold text-neutral-200">Maria L. uploaded</div>
+                        <div className="text-[9px] text-neutral-400">🌅 Golden Hour Ceremony</div>
                       </div>
-                      <span className="ml-auto text-[8px] font-mono text-cyan-400">Approved</span>
+                      <span className="ml-auto text-[8px] font-mono text-amber-400">Vivid</span>
                     </div>
                     
                     {/* Photo row 2 */}
                     <div className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl p-2 animate-[slideUp_8s_linear_infinite_2s]">
-                      <div className="w-8 h-8 rounded bg-gradient-to-br from-purple-500 to-pink-500 shrink-0" />
+                      <div className="w-8 h-8 rounded bg-gradient-to-br from-emerald-400 to-teal-600 shrink-0" />
                       <div className="text-left">
-                        <div className="text-[10px] font-semibold text-neutral-200">Alex K. uploaded</div>
-                        <div className="text-[9px] text-neutral-400">🥂 Wedding Toast</div>
+                        <div className="text-[10px] font-semibold text-neutral-200">David K. uploaded</div>
+                        <div className="text-[9px] text-neutral-400">🌿 Forest Path Wedding</div>
                       </div>
-                      <span className="ml-auto text-[8px] font-mono text-cyan-400">Approved</span>
+                      <span className="ml-auto text-[8px] font-mono text-emerald-400">Natural</span>
                     </div>
 
                     {/* Photo row 3 */}
                     <div className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl p-2 animate-[slideUp_8s_linear_infinite_4s]">
-                      <div className="w-8 h-8 rounded bg-gradient-to-br from-yellow-400 to-orange-500 shrink-0" />
+                      <div className="w-8 h-8 rounded bg-gradient-to-br from-rose-500 to-purple-700 shrink-0" />
                       <div className="text-left">
-                        <div className="text-[10px] font-semibold text-neutral-200">Admin uploaded</div>
-                        <div className="text-[9px] text-neutral-400">🎤 Main Keynote Stage</div>
+                        <div className="text-[10px] font-semibold text-neutral-200">Elena J. uploaded</div>
+                        <div className="text-[9px] text-neutral-400">💃 High-Fashion Afterparty</div>
                       </div>
-                      <span className="ml-auto text-[8px] font-mono text-cyan-400">Approved</span>
+                      <span className="ml-auto text-[8px] font-mono text-rose-400">Cinematic</span>
                     </div>
                   </div>
                 </div>
