@@ -25,20 +25,16 @@ export default function MomentaCanvas({
   const lastScrollTimeRef = useRef(0);
   const lastReportedScrollRef = useRef(0);
   const requestRef = useRef<number | null>(null);
-
-  // Initialize scroll time on mount
-  useEffect(() => {
-    lastScrollTimeRef.current = Date.now();
-  }, []);
   
-  // High-performance properties for FPS monitoring
+  // Performance caching refs
+  const dimensionsRef = useRef({ width: 0, height: 0, dpr: 1 });
   const lastTimeRef = useRef<number | null>(null);
   const frameCountRef = useRef(0);
 
   // Keep scroll progress updated in ref for immediate access in the tick loop
   useEffect(() => {
     if (scrollProgress !== lastReportedScrollRef.current) {
-      lastScrollTimeRef.current = Date.now();
+      lastScrollTimeRef.current = performance.now();
       lastReportedScrollRef.current = scrollProgress;
     }
     scrollProgressRef.current = scrollProgress;
@@ -82,20 +78,21 @@ export default function MomentaCanvas({
     };
   }, [onProgress, onLoaded]);
 
-  // Frame drawing helper logic with 'background-size: cover' simulation
+  // Optimized drawing helper
   const drawFrame = (
     ctx: CanvasRenderingContext2D,
     progress: number,
-    width: number,
-    height: number,
     idleOffset: number
   ) => {
+    const { width, height } = dimensionsRef.current;
+    if (width === 0 || height === 0) return;
+
     // Combine scroll progress with idle drift for continuous motion
     const baseFrameIndex = progress * (TOTAL_FRAMES - 1);
     const frameIndex = Math.floor((baseFrameIndex + idleOffset) % TOTAL_FRAMES);
 
     const img = imagesRef.current[frameIndex];
-    if (!img || !img.complete || img.naturalWidth === 0) return;
+    if (!img || !img.complete) return;
 
     const imgWidth = img.naturalWidth;
     const imgHeight = img.naturalHeight;
@@ -108,19 +105,19 @@ export default function MomentaCanvas({
       drawWidth = width;
       drawHeight = width / imgRatio;
       drawX = 0;
-      drawY = (height - drawHeight) / 2;
+      drawY = (height - drawHeight) * 0.5;
     } else {
       drawWidth = height * imgRatio;
       drawHeight = height;
-      drawX = (width - drawWidth) / 2;
+      drawX = (width - drawWidth) * 0.5;
       drawY = 0;
     }
 
-    ctx.clearRect(0, 0, width, height);
+    // No clearRect needed for full-bleed JPEGs, saves fill performance
     ctx.drawImage(img, drawX, drawY, drawWidth, drawHeight);
   };
 
-  // Canvas resize handler
+  // Canvas resize handler — cache dimensions here to avoid layout thrashing in tick
   useEffect(() => {
     const handleResize = () => {
       const canvas = canvasRef.current;
@@ -128,25 +125,26 @@ export default function MomentaCanvas({
 
       const dpr = window.devicePixelRatio || 1;
       const rect = canvas.getBoundingClientRect();
+      const width = rect.width;
+      const height = rect.height;
 
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      
+      dimensionsRef.current = { width, height, dpr };
 
-      // Draw the frame immediately after resize to prevent white screen flash
       const ctx = canvas.getContext("2d");
       if (ctx) {
         ctx.scale(dpr, dpr);
-        drawFrame(ctx, currentScrollRef.current, rect.width, rect.height, idleOffsetRef.current);
+        drawFrame(ctx, currentScrollRef.current, idleOffsetRef.current);
       }
     };
 
     window.addEventListener("resize", handleResize);
-    // Initial call after some timeout to allow rendering to complete
-    const timer = setTimeout(handleResize, 100);
+    handleResize(); // Initial measurement
 
     return () => {
       window.removeEventListener("resize", handleResize);
-      clearTimeout(timer);
     };
   }, []);
 
@@ -159,44 +157,34 @@ export default function MomentaCanvas({
         return;
       }
 
-      const ctx = canvas.getContext("2d");
+      const ctx = canvas.getContext("2d", { alpha: false }); // Disable alpha for better performance
       if (!ctx) {
         requestRef.current = requestAnimationFrame(tick);
         return;
       }
 
       // Smooth lerp scroll progress
-      currentScrollRef.current += (scrollProgressRef.current - currentScrollRef.current) * 0.08;
+      // Use a slightly faster lerp (0.12) for more responsiveness
+      currentScrollRef.current += (scrollProgressRef.current - currentScrollRef.current) * 0.12;
       if (Math.abs(scrollProgressRef.current - currentScrollRef.current) < 0.0001) {
         currentScrollRef.current = scrollProgressRef.current;
       }
 
       // Handle Idle Drift Logic
-      const isIdle = Date.now() - lastScrollTimeRef.current > 2000;
+      const isIdle = now - lastScrollTimeRef.current > 2000;
       if (isIdle) {
-        // Slowly advance frames when user is inactive (0.2 frames per refresh at 60fps ~ 12fps)
-        idleOffsetRef.current += 0.2;
+        idleOffsetRef.current += 0.25;
       } else {
-        // Rapidly but smoothly decay idle offset when user interacts
-        idleOffsetRef.current *= 0.9;
-        if (idleOffsetRef.current < 0.1) idleOffsetRef.current = 0;
+        idleOffsetRef.current *= 0.85;
+        if (idleOffsetRef.current < 0.05) idleOffsetRef.current = 0;
       }
 
-      const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
+      const { dpr } = dimensionsRef.current;
       
-      // Make sure canvas width and height match current client dimensions
-      const targetWidth = rect.width * dpr;
-      const targetHeight = rect.height * dpr;
-      
-      if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
-        canvas.width = targetWidth;
-        canvas.height = targetHeight;
-      }
-
       ctx.save();
-      ctx.scale(dpr, dpr);
-      drawFrame(ctx, currentScrollRef.current, rect.width, rect.height, idleOffsetRef.current);
+      // Ensure we only scale once if dpr is valid
+      if (dpr > 1) ctx.scale(dpr, dpr);
+      drawFrame(ctx, currentScrollRef.current, idleOffsetRef.current);
       ctx.restore();
 
       // Monitor performance and report FPS
@@ -205,9 +193,9 @@ export default function MomentaCanvas({
         lastTimeRef.current = now;
       }
       if (now - lastTimeRef.current >= 1000) {
-        const fps = Math.round((frameCountRef.current * 1000) / (now - lastTimeRef.current));
+        const measuredFps = Math.round((frameCountRef.current * 1000) / (now - lastTimeRef.current));
         if (onFpsChange) {
-          onFpsChange(fps);
+          onFpsChange(measuredFps);
         }
         frameCountRef.current = 0;
         lastTimeRef.current = now;
