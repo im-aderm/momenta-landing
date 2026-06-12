@@ -573,24 +573,16 @@ export default function Home() {
           {/* Deep black vignette overlay — sits directly on top of video frames */}
           <div className="frame-dark-overlay" style={{ opacity: scrollProgress > 0.2 ? 0 : 1 }} />
 
-          {/* Sleek Gradient Background for Post-Hero Sections */}
+          {/* Sleek Pure Black Background for Post-Hero Sections */}
           <div 
             className="absolute inset-0 bg-[#050505] transition-opacity duration-1000 z-[-1]"
             style={{ 
-              opacity: scrollProgress > 0.15 ? 1 : 0,
-              background: "radial-gradient(circle at center, #0a0a0f 0%, #050505 100%)"
+              opacity: scrollProgress > 0.15 ? 1 : 0
             }} 
           />
 
-          {/* Core Ambient Lighting Mesh Gradients */}
-          <div className="atmosphere-overlay" />
-          <div className="radial-glow-cyan" />
-          <div className="radial-glow-orchid" />
-          <div className="radial-glow-amber" />
-          <div className="radial-glow-emerald" />
-          <div className="radial-glow-rose" />
-          <div className="radial-glow-warm" />
-          <div className="radial-glow-purple" />
+          {/* Core Ambient Atmosphere */}
+          <div className="atmosphere-overlay" style={{ opacity: scrollProgress > 0.2 ? 0.3 : 1 }} />
 
           {/* Technical Vector Grid HUD Overlays */}
           <div className="tech-grid" />
