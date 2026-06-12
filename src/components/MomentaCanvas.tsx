@@ -22,9 +22,14 @@ export default function MomentaCanvas({
   const scrollProgressRef = useRef(0);
   const currentScrollRef = useRef(0);
   const idleOffsetRef = useRef(0);
-  const lastScrollTimeRef = useRef(Date.now());
+  const lastScrollTimeRef = useRef(0);
   const lastReportedScrollRef = useRef(0);
   const requestRef = useRef<number | null>(null);
+
+  // Initialize scroll time on mount
+  useEffect(() => {
+    lastScrollTimeRef.current = Date.now();
+  }, []);
   
   // High-performance properties for FPS monitoring
   const lastTimeRef = useRef<number | null>(null);

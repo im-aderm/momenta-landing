@@ -26,22 +26,13 @@ export default function Home() {
   
   // Scrollytelling states
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeSection, setActiveSection] = useState("overview");
+  const activeSection = scrollProgress < 0.2 ? "overview" : scrollProgress < 0.45 ? "organizers" : scrollProgress < 0.7 ? "privacy" : "relive";
   const [fps, setFps] = useState(60);
   const [preloaderFinished, setPreloaderFinished] = useState(false);
   const [preloaderProgress, setPreloaderProgress] = useState(0);
   const [preloaderMessage, setPreloaderMessage] = useState("INITIALIZING COGNITIVE CORE...");
 
-  // Update active section based on scroll progress
-  useEffect(() => {
-    if (scrollProgress < 0.2) setActiveSection("overview");
-    else if (scrollProgress < 0.45) setActiveSection("organizers");
-    else if (scrollProgress < 0.7) setActiveSection("privacy");
-    else setActiveSection("relive");
-  }, [scrollProgress]);
-
   // Element references
-  const containerRef = useRef<HTMLDivElement | null>(null);
   const audioToggleRef = useRef<HTMLDivElement | null>(null);
   const mainNavRef = useRef<HTMLElement | null>(null);
 
@@ -681,7 +672,7 @@ export default function Home() {
                     Professional control. Frictionless collection.
                   </h2>
                   <p className="text-neutral-300 text-xs md:text-sm leading-relaxed mb-6 font-sans">
-                    No apps or logins required. Attendees simply scan the QR code to upload photos directly from their phone's native browser. Organizers get a powerful, real-time curation dashboard to filter, moderate, and compile high-resolution event folders.
+                    No apps or logins required. Attendees simply scan the QR code to upload photos directly from their phone&apos;s native browser. Organizers get a powerful, real-time curation dashboard to filter, moderate, and compile high-resolution event folders.
                   </p>
                 </div>
 
@@ -830,7 +821,7 @@ export default function Home() {
                     Tailored solutions for every event.
                   </h2>
                   <p className="text-neutral-300 text-xs md:text-sm leading-relaxed mb-6 font-sans font-light">
-                    Momenta bridges the gap between organizers and attendees, whether it's academic graduations, client weddings, or high-security corporate forums.
+                    Momenta bridges the gap between organizers and attendees, whether it&apos;s academic graduations, client weddings, or high-security corporate forums.
                   </p>
 
                   {/* Dynamic Tabs */}
@@ -969,7 +960,7 @@ export default function Home() {
                         <span className="text-cyan-400 transition-transform duration-300 group-open:rotate-45">+</span>
                       </summary>
                       <p className="text-[10px] text-neutral-400 leading-relaxed mt-2 pl-1 font-light">
-                        No. Attendees simply scan the QR code to open their phone's native browser app and upload photos instantly.
+                        No. Attendees simply scan the QR code to open their phone&apos;s native browser app and upload photos instantly.
                       </p>
                     </details>
 
@@ -999,7 +990,7 @@ export default function Home() {
                         <span className="text-cyan-400 transition-transform duration-300 group-open:rotate-45">+</span>
                       </summary>
                       <p className="text-[10px] text-neutral-400 leading-relaxed mt-2 pl-1 font-light">
-                        Yes. Photos captured offline are queued securely in the browser's cache and uploaded automatically once cellular service is restored.
+                        Yes. Photos captured offline are queued securely in the browser&apos;s cache and uploaded automatically once cellular service is restored.
                       </p>
                     </details>
                   </div>
